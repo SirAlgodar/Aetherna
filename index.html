@@ -353,6 +353,37 @@
   .portrait.unseen canvas{filter:grayscale(.85) brightness(.45)}
   .portrait.unseen .hpbar i{background:#5a6a7a}
   .buff-line{color:var(--gold);font-size:17px;min-height:20px;margin-top:4px;line-height:1.1}
+  /* talento no desktop (beta-0.1.6): campo fixo no lado esquerdo, logo
+     acima do painel de skills; pendente expande com as 2 opções, sem
+     cobrir o herói no centro. Mobile segue com o modal de cartões. */
+  #talentDock{display:none;position:absolute;left:8px;bottom:196px;width:min(300px,52%);
+    pointer-events:auto;z-index:12;padding:7px 9px;color:var(--ink);
+    background:linear-gradient(180deg,rgba(20,28,52,.94),rgba(8,12,28,.96));
+    border:2px solid #7a6438;outline:1px solid #000;
+    box-shadow:inset 0 1px 0 rgba(255,215,94,.35),0 8px 22px rgba(0,0,0,.55)}
+  body:not(.touch-ui) #hud.on #talentDock{display:block}
+  #talentDock .td-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  #talentDock .td-title{font-family:"Press Start 2P",monospace;font-size:10px;line-height:1.6;color:var(--gold)}
+  #talentDock .td-next{color:var(--muted);font-size:17px;line-height:1.1;white-space:nowrap}
+  #talentDock .td-cards{display:none;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px}
+  #talentDock.pending{border-color:var(--accent);
+    box-shadow:0 0 18px rgba(78,204,163,.45),0 8px 22px rgba(0,0,0,.55);
+    animation:talentDockPulse 1.2s ease-in-out infinite}
+  #talentDock.pending .td-cards{display:grid}
+  #talentDock.pending .td-next{display:none}
+  @keyframes talentDockPulse{0%,100%{box-shadow:0 0 10px rgba(78,204,163,.3),0 8px 22px rgba(0,0,0,.55)}
+    50%{box-shadow:0 0 22px rgba(78,204,163,.6),0 8px 22px rgba(0,0,0,.55)}}
+  @media (prefers-reduced-motion:reduce){ #talentDock.pending{animation:none} }
+  .talent-dock-option{background:linear-gradient(180deg,rgba(15,52,96,.92),rgba(9,24,50,.96));
+    border:2px solid #3a5f96;color:var(--ink);padding:8px 7px;text-align:left;
+    display:flex;flex-direction:column;gap:3px;align-items:flex-start;min-height:44px}
+  .talent-dock-option:hover,.talent-dock-option:focus-visible{
+    border-color:var(--accent);box-shadow:0 0 12px rgba(78,204,163,.5)}
+  .talent-dock-option .t-icon{font-size:22px;line-height:1}
+  .talent-dock-option .t-name{font-family:"Press Start 2P",monospace;font-size:9px;line-height:1.6;color:var(--gold)}
+  .talent-dock-option .t-desc{color:var(--muted);font-size:16px;line-height:1.15}
+  .talent-dock-option .t-key{color:var(--accent);border:1px solid var(--accent);padding:0 7px;font-size:15px;line-height:1.2}
+  @media (max-width:760px){ body:not(.touch-ui) #talentDock{width:63%} }
   /* minimapa */
   .minimap-box{
     position:absolute;right:8px;bottom:8px;background:rgba(5,8,18,.88);border:2px solid #233a63;padding:4px;text-align:center;
@@ -850,6 +881,10 @@
         <div id="recallBar">🌀 Retornando ao Portal… (dano interrompe)
           <div class="bar"><i id="recallFill" style="width:0%"></i></div>
         </div>
+        <div id="talentDock" role="group" aria-label="Escolha de talento">
+          <div class="td-head"><span class="td-title" id="talentDockTitle">✦ TALENTO</span><span class="td-next" id="talentDockNext"></span></div>
+          <div class="td-cards" id="talentDockCards"></div>
+        </div>
         <div class="player-panel" id="playerPanel"></div>
         <div class="minimap-box">
           <div class="mm-title">AETHERNA</div>
@@ -989,7 +1024,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.5</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.6</div>
       </div>
     </section>
 
@@ -1033,7 +1068,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.5</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.6</div>
       </div>
     </section>
 
@@ -1394,15 +1429,60 @@ var SFX_DEFS = {
   bird:     { cat:"ambient",  prio:0, notes:[[2100,0.09,"sine",0.011,2600,0],[2400,0.08,"sine",0.009,1900,0.14]] },
   water:    { cat:"ambient",  prio:0, notes:[[340,0.5,"sine",0.012,210,0],[520,0.4,"triangle",0.007,330,0.12]] }
 };
+/* Safari/iOS/macOS (beta-0.1.6): o AudioContext só destrava se for
+   criado/retomado DENTRO de um gesto do usuário — criado fora dele
+   (nível, ambiente, abertura de talento) ele nasce "suspended" (ou
+   "interrupted" após ligação/aba oculta) e nunca soa. Por isso todo
+   gesto (clique/toque/tecla, incl. Entrar/Jogar) chama unlockAudio():
+   cria com webkitAudioContext se preciso, resume() em qualquer estado
+   que não seja "running" e toca um buffer silencioso para destravar.
+   Ao voltar para a aba/janela, tenta retomar de novo. */
+var audioUnlocked = false;
+function createAudioCtx(){
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if(!AC) return false;
+  audioCtx = new AC();
+  masterGain = audioCtx.createGain();
+  masterGain.gain.value = soundOn ? masterVolume : 0;
+  masterGain.connect(audioCtx.destination);
+  audioCtx.onstatechange = function(){
+    if(audioCtx && audioCtx.state === "running") audioUnlocked = true;
+  };
+  return true;
+}
+function resumeAudio(){
+  if(!audioCtx || audioCtx.state === "running") return;
+  try{
+    var p = audioCtx.resume();
+    if(p && p.catch) p.catch(function(){});
+  }catch(e){}
+}
+function unlockAudio(){
+  try{
+    if(!audioCtx && !createAudioCtx()) return;
+    resumeAudio();
+    if(!audioUnlocked || audioCtx.state !== "running"){
+      var buf = audioCtx.createBuffer(1,1,audioCtx.sampleRate);
+      var src = audioCtx.createBufferSource();
+      src.buffer = buf; src.connect(audioCtx.destination); src.start(0);
+      if(audioCtx.state === "running") audioUnlocked = true;
+    }
+    if(masterGain) masterGain.gain.value = soundOn ? masterVolume : 0;
+  }catch(e){}
+}
+["pointerdown","touchstart","click","keydown"].forEach(function(ev){
+  document.addEventListener(ev,unlockAudio,{capture:true,passive:true});
+});
+document.addEventListener("visibilitychange",function(){
+  if(!document.hidden) resumeAudio();
+});
+window.addEventListener("focus",resumeAudio);
+window.addEventListener("pageshow",resumeAudio);
 function ensureAudio(){
   if(!soundOn || masterVolume<=0) return false;
   try{
-    if(!audioCtx){
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      masterGain = audioCtx.createGain();
-      masterGain.connect(audioCtx.destination);
-    }
-    if(audioCtx.state === "suspended") audioCtx.resume();
+    if(!audioCtx && !createAudioCtx()) return false;
+    resumeAudio(); /* suspended E interrupted (Safari) */
     masterGain.gain.value = masterVolume;
     return true;
   }catch(e){ return false; }
@@ -2117,7 +2197,7 @@ var app = { name:"Campeão", heroIdx:0, heroFilter:"Todos", allies:[], enemies:[
    ============================================================ */
 var SUPABASE_URL = "https://erlhymsxhfmkndstijcq.supabase.co";
 var SUPABASE_ANON_KEY = "sb_publishable_JDFC2fbOQ9RbKWzR04WraA_p5Msaznk";
-var GAME_VERSION = "beta-0.1.5";
+var GAME_VERSION = "beta-0.1.6";
 
 /* ---------- ponteiros do jogo ----------
    Só o ponteiro do Aetherna aparece (CSS acima). Na partida o estado
@@ -3142,6 +3222,7 @@ function setTouchUI(on){
   refreshMatchButtons();
   if(!on) resetMobileInput();
   updateOrientation(); updateViewSize();
+  if(G && G.talentOpen) $("talentModal").classList.toggle("on",!!touchUI);
   if(G) updateHud(true);
 }
 function isPortrait(){ return window.innerHeight>window.innerWidth; }
@@ -3872,7 +3953,7 @@ function startMatch(){
     feed("<b>Analógico</b> esquerdo move · <b>⚔ ATACAR</b> foca o inimigo próximo · arraste <b>Q/W/E/R</b> para mirar.");
     feed("🌫 <b>Névoa de guerra</b>: use <b>arbustos</b> para emboscar — "+wardHint);
   } else {
-    feed("<b>Clique direito</b>: mover/atacar · <b>Q/W/E/R</b>: habilidades · <b>B</b>: recall");
+    feed("<b>Clique direito</b>: mover/atacar · <b>Q/W/E/R</b>: habilidades · <b>B</b>: recall · <b>Talento</b>: campo à esquerda, teclas <b>1/2</b>");
     feed("🌫 <b>Névoa de guerra</b>: use <b>arbustos</b> para emboscar — "+wardHint);
   }
   queueTalent(1);
@@ -4368,6 +4449,7 @@ function updateHud(force){
   if(G.mods.phoenix) buffs.push("🔥 Renascimento pronto");
   $("ppBuff").textContent = buffs.join(" · ");
   $("btnWave").textContent = G.callWaveCd>0 ? "⚔ Onda ("+Math.ceil(G.callWaveCd)+"s)" : "⚔ Chamar onda";
+  refreshTalentDock();
 }
 function feed(html){
   var box = $("feed"); if(!box) return;
@@ -4957,6 +5039,32 @@ function queueTalent(level){
   G.talentQueue.push(level);
   if(!G.talentOpen) openTalent();
 }
+/* campo de talento do desktop: ancorado logo acima do painel de
+   skills (altura real do painel + respiro), à esquerda. Sem talento
+   pendente ele fica discreto mostrando o próximo nível. */
+var talentDockBottom = -1;
+function positionTalentDock(){
+  var dock=$("talentDock"), pp=$("playerPanel");
+  if(!dock || !pp) return;
+  var bottom = pp.offsetHeight + 16; /* 8px da base + 8px de respiro */
+  if(bottom !== talentDockBottom){ talentDockBottom = bottom; dock.style.bottom = bottom+"px"; }
+}
+function refreshTalentDock(){
+  var dock=$("talentDock"); if(!dock) return;
+  var pending = !!(G && G.talentOpen && G.talentQueue.length);
+  dock.classList.toggle("pending",pending);
+  if(!pending){
+    var next = null;
+    if(G) for(var i=0;i<TALENT_LEVELS.length;i++){
+      var lv=TALENT_LEVELS[i];
+      if(!G.chosenTalents.some(function(t){return t.level===lv;})){ next=lv; break; }
+    }
+    $("talentDockTitle").textContent = "✦ TALENTO";
+    $("talentDockNext").textContent = next ? "próximo no Nv. "+next : "todos escolhidos";
+    $("talentDockCards").innerHTML = "";
+  }
+  positionTalentDock();
+}
 function openTalent(){
   if(!G.talentQueue.length || G.over) return;
   var level = G.talentQueue[0];
@@ -4967,16 +5075,26 @@ function openTalent(){
   $("talentSub").textContent = level===1 ? "Antes dos minions: como "+G.player.name+" começa a partida?" :
     level===10 ? "A escolha define seu R pelo resto da partida." :
     "Sem loja de itens: é aqui que seu campeão fica mais forte.";
+  /* mobile: cartões grandes no modal; desktop: as mesmas 2 opções no
+     campo à esquerda, acima das skills (teclas 1/2 valem nos dois) */
   var box = $("talentCards"); box.innerHTML="";
+  var dockBox = $("talentDockCards"); dockBox.innerHTML="";
+  $("talentDockTitle").textContent = level===10 ? "⭐ ULTIMATE — NV. 10" : "✦ TALENTO — NV. "+level;
   options.forEach(function(t,i){
-    var b=document.createElement("button");
-    b.type="button"; b.className="talent-card";
-    b.innerHTML='<span class="t-icon">'+t.icon+'</span><span class="t-name">'+t.name.toUpperCase()+'</span>'+
+    var html='<span class="t-icon">'+t.icon+'</span><span class="t-name">'+t.name.toUpperCase()+'</span>'+
       '<span class="t-desc">'+t.desc+'</span><span class="t-key">Tecla '+(i+1)+'</span>';
+    var b=document.createElement("button");
+    b.type="button"; b.className="talent-card"; b.innerHTML=html;
     b.addEventListener("click",function(){ chooseTalent(i); });
     box.appendChild(b);
+    var d=document.createElement("button");
+    d.type="button"; d.className="talent-dock-option"; d.innerHTML=html;
+    d.setAttribute("aria-label","Escolher talento "+t.name+" (tecla "+(i+1)+")");
+    d.addEventListener("click",function(){ chooseTalent(i); });
+    dockBox.appendChild(d);
   });
-  $("talentModal").classList.add("on");
+  $("talentModal").classList.toggle("on",!!touchUI);
+  refreshTalentDock();
   sfx("level");
 }
 function applyTalent(u,level,idx,silent){
@@ -5019,7 +5137,7 @@ function chooseTalent(idx){
   if(pp){ pp.classList.remove("hud-pulse"); void pp.offsetWidth; pp.classList.add("hud-pulse"); }
   G.talentOpen=false;
   $("talentModal").classList.remove("on");
-  if(G.talentQueue.length) openTalent(); else G.paused=false;
+  if(G.talentQueue.length) openTalent(); else { G.paused=false; refreshTalentDock(); }
   updateHud(true);
 }
 
@@ -9529,7 +9647,9 @@ function drawMinion(u){
   if(X<-45||X>VIEW_W+45||Y<-65||Y>VIEW_H+65) return;
   var col=u.team==="blue"?"#2b6cb8":"#8e2f26", acc=u.team==="blue"?"#00E5FF":"#FF4136";
   if(polishReady()){
-    var mh=u.superMinion?57:(u.ranged?39:37);
+    /* beta-0.1.6: altura visual -15% (sombra/anel/barra acompanham mh);
+       HP, dano, velocidade e hitbox de gameplay não mudam */
+    var mh=(u.superMinion?57:(u.ranged?39:37))*0.85;
     var mmove=clamp(u.animMove||0,0,1);
     var mbob=Math.abs(Math.sin(u.animPhase||0))*2.4*mmove;
     var matk=u.attackAnim>0?Math.sin((1-u.attackAnim/Math.max(.01,u.attackDur||.3))*Math.PI):0;
@@ -9551,7 +9671,7 @@ function drawMinion(u){
     }
     return;
   }
-  var s=(u.superMinion?1.08:0.68);
+  var s=(u.superMinion?1.08:0.68)*0.85; /* -15% também no desenho reserva */
   var move=clamp(u.animMove||0,0,1);
   var hipDip=0.9*(0.5+0.5*Math.cos(2*(u.animPhase||0)))*move;
   drawContactShadow(ctx,X,Y+4,12*s,5*s,unitAirHeight(u),1);
@@ -10728,7 +10848,7 @@ $("btnMirror").addEventListener("click",function(){
   sfx("click");
 });
 document.addEventListener("fullscreenchange",function(){ updateOrientation(); updateViewSize(); });
-window.addEventListener("resize",function(){ updateOrientation(); updateViewSize(); });
+window.addEventListener("resize",function(){ updateOrientation(); updateViewSize(); positionTalentDock(); });
 window.addEventListener("orientationchange",function(){
   setTimeout(function(){ updateOrientation(); updateViewSize(); },60);
 });
@@ -10865,12 +10985,13 @@ function toggleSound(){
   if(masterGain) masterGain.gain.value=soundOn?masterVolume:0;
   refreshMatchButtons();
   setMasterVolume(masterVolume);
-  if(soundOn) sfx("click");
+  if(soundOn){ unlockAudio(); sfx("click"); }
 }
 $("btnSound").addEventListener("click",toggleSound);
 $("btnPauseSound").addEventListener("click",toggleSound);
 $("volRange").addEventListener("input",function(e){
   setMasterVolume(e.target.value/100);
+  unlockAudio();
   if(masterVolume>0 && !soundOn) toggleSound();
 });
 $("volRange").addEventListener("change",function(){ if(soundOn) sfx("click"); });
