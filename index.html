@@ -1017,6 +1017,7 @@
           </form>
           <div class="auth-links" id="authLinks">
             <button type="button" class="link-btn" id="btnForgotPassword">Esqueci minha senha</button>
+            <button type="button" class="link-btn" id="btnBugLogin">🐞 Reportar bug</button>
           </div>
         </div>
         <nav class="social-footer" aria-label="Redes sociais oficiais do Aetherna Nexus">
@@ -1025,7 +1026,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.8</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.9</div>
       </div>
     </section>
 
@@ -1070,7 +1071,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.8</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.9</div>
       </div>
     </section>
 
@@ -2221,7 +2222,7 @@ var app = { name:"Campeão", heroIdx:0, heroFilter:"Todos", allies:[], enemies:[
    ============================================================ */
 var SUPABASE_URL = "https://erlhymsxhfmkndstijcq.supabase.co";
 var SUPABASE_ANON_KEY = "sb_publishable_JDFC2fbOQ9RbKWzR04WraA_p5Msaznk";
-var GAME_VERSION = "beta-0.1.8";
+var GAME_VERSION = "beta-0.1.9";
 
 /* ---------- ponteiros do jogo ----------
    Só o ponteiro do Aetherna aparece (CSS acima). Na partida o estado
@@ -3112,6 +3113,7 @@ function sendBugReport(){
     game_version: GAME_VERSION,
     user_agent: (navigator.userAgent||"").slice(0,300)
   };
+  if(!auth.user){ try{ var q0=JSON.parse(localStorage.getItem("aetherna_bug_queue")||"[]"); q0.push(payload); localStorage.setItem("aetherna_bug_queue",JSON.stringify(q0.slice(-50))); }catch(e){} $("bugDesc").value=""; $("bugMsg").textContent="Report guardado: sera enviado assim que voce entrar na conta."; setTimeout(closeBugReport,1800); return; }
   $("bugMsg").textContent="Enviando...";
   supabaseRequest("/rest/v1/bug_reports",{method:"POST",prefer:"return=minimal",body:payload})
   .then(function(){ $("bugDesc").value=""; $("bugMsg").textContent="Report enviado. Obrigado, campeão!"; setTimeout(closeBugReport,1400); })
@@ -3124,7 +3126,7 @@ function sendBugReport(){
 function flushBugQueue(){
   var q=[]; try{ q=JSON.parse(localStorage.getItem("aetherna_bug_queue")||"[]"); }catch(e){}
   if(!q.length || !auth.user) return;
-  var item=q[0];
+  var item=q[0]; if(!item.user_id) item.user_id=auth.user.id; if(!item.username && auth.profile) item.username=auth.profile.username;
   supabaseRequest("/rest/v1/bug_reports",{method:"POST",prefer:"return=minimal",body:item,quiet:true})
   .then(function(){ q.shift(); try{localStorage.setItem("aetherna_bug_queue",JSON.stringify(q));}catch(e){} flushBugQueue(); })
   .catch(function(){});
@@ -10975,6 +10977,7 @@ $("btnForgotPassword").addEventListener("click",function(){
   sfx("click"); handleForgotPassword();
 });
 $("btnProfile").addEventListener("click",function(){ sfx("click"); openProfile(); });
+$("btnBugLogin").addEventListener("click",function(){ sfx("click"); openBugReport(); });
 $("btnBugHome").addEventListener("click",function(){ sfx("click"); openBugReport(); });
 $("btnBugPause").addEventListener("click",function(){ sfx("click"); openBugReport(); });
 $("btnBugClose").addEventListener("click",function(){ sfx("click"); closeBugReport(); });
