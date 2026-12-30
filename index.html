@@ -2051,8 +2051,9 @@ function loadAction(id){
 function actionReady(id){ var e = actionCache[id]; return !!(e && e.ready); }
 function preloadAction(ids){ ids.forEach(function(id){ loadAction(id); }); }
 /* morte em frames reais (referência Kaelen, beta-0.1.33): 6 frames x 8 direções,
-   célula 128, base y=127 — mesmo padrão walk/action. Quem não tem folha
-   mantém a queda procedural. */
+   célula 128, conteúdo com margem >=10px em todos os lados (base y=117,
+   escala uniforme 108/124) — drawDeathFrame compensa tamanho e chão.
+   Quem não tem folha mantém a queda procedural. */
 var DEATH_IDS = { kaelen:1 };
 var DEATH_DUR = 1.35;
 var deathCache = {};
@@ -2071,7 +2072,7 @@ function preloadDeath(ids){ ids.forEach(function(id){ loadDeath(id); }); }
 function drawDeathFrame(c, id, dir, col, size, alpha){
   var e = deathCache[id];
   if(!e || !e.ready) return false;
-  var s = size*WALK_SCALE, dx = -s/2, dy = -s*124/128;
+  var s = size*WALK_SCALE*124/108, dx = -s/2, dy = -s*117/128 + size*WALK_SCALE/64;
   c.save(); c.globalAlpha = alpha;
   c.drawImage(e.img, col*WALK_CELL, dir*WALK_CELL, WALK_CELL, WALK_CELL, dx, dy, s, s);
   c.restore();
