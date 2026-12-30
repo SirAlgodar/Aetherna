@@ -1166,7 +1166,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.31</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.32</div>
       </div>
     </section>
 
@@ -1211,7 +1211,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.31</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.32</div>
       </div>
     </section>
 
@@ -2471,7 +2471,7 @@ var app = { name:"Campeão", heroIdx:0, heroFilter:"Todos", allies:[], enemies:[
    ============================================================ */
 var SUPABASE_URL = "https://erlhymsxhfmkndstijcq.supabase.co";
 var SUPABASE_ANON_KEY = "sb_publishable_JDFC2fbOQ9RbKWzR04WraA_p5Msaznk";
-var GAME_VERSION = "beta-0.1.31";
+var GAME_VERSION = "beta-0.1.32";
 
 /* ---------- ponteiros do jogo ----------
    Só o ponteiro do Aetherna aparece (CSS acima). Na partida o estado
@@ -4411,7 +4411,9 @@ function makeHero(def, team, x, y, isPlayer){
   var u = baseUnit("hero", def, team, x, y);
   u.r=11; u.maxHp=def.hp; u.hp=def.hp; u.dmg=def.dmg;
   u.speed=def.speed*DIST_SCALE*MOVE_SCALE;
-  u.range = def.ranged ? def.range*DIST_SCALE-u.r
+  /* ataque básico à distância -30% (beta-0.1.32): vale para o jogador
+     e para os bots, pois todos nascem aqui; corpo a corpo intacto */
+  u.range = def.ranged ? (def.range*DIST_SCALE-u.r)*0.7
                        : 24+(def.range-102)*0.55; /* corpo a corpo: vão curto, adjacente */
   u.atkCd=def.atkCd; u.isPlayer=!!isPlayer;
   u.resource = def.resource==="Fúria" ? 55 : 100; u.maxResource=100;
@@ -4429,10 +4431,11 @@ function makeStructure(kind, team, x, y, lane, tier){
   u.name = names[kind] + (lane ? " do "+LANE_LABEL[lane] : "") + (team==="blue" ? " Azul" : " Vermelho");
   /* durabilidade do passe de ritmo (partidas de 12-15 min): estruturas
      ~1,75x mais resistentes e tiros mais pesados punem dive cedo */
-  /* alcance da torre -30% a pedido do Gabriel (274 -> 192, borda a
-     borda): o anel desenhado, o alvo e a lógica de dive dos bots leem
-     u.range, então acompanham sozinhos. Núcleo mantém os 271 dele. */
-  if(kind==="tower"){ u.r=34; u.maxHp=tier==="inner"?5200:4300; u.dmg=80; u.range=192; u.atkCd=1.05; }
+  /* alcance da torre: -30% (274 -> 192) e depois -50% a pedido do
+     Gabriel (192 -> 96, borda a borda): o anel desenhado, o alvo e a
+     lógica de dive dos bots leem u.range, então acompanham sozinhos.
+     Núcleo mantém os 271 dele. */
+  if(kind==="tower"){ u.r=34; u.maxHp=tier==="inner"?5200:4300; u.dmg=80; u.range=96; u.atkCd=1.05; }
   if(kind==="inhibitor"){ u.r=34; u.maxHp=3900; u.dmg=0; u.range=0; }
   if(kind==="core"){ u.r=52; u.maxHp=6800; u.dmg=110; u.range=271; u.atkCd=1.1; }
   u.hp=u.maxHp; u.speed=0; u.respawnAt=0;
@@ -4465,19 +4468,19 @@ function makeMinion(team, ranged, superMinion, scale, lane){
    não mudar — o que muda é que agora dá para matar um de cada vez */
 function campMemberSpecs(camp){
   if(camp.type==="buff") return [
-    { role:"guardian", name:"Guardião do Nexus", dx:0,   dy:0,  r:17, hp:920, dmg:26,
+    { role:"guardian", name:"Guardião do Nexus", dx:0,   dy:0,  r:17, hp:920, dmg:13,
       speed:138, range:42, atkCd:1.0, xp:95, drawH:92, level:5 },
-    { role:"golem", name:"Golem de Pedra", dx:-58, dy:22, r:11, hp:240, dmg:10,
+    { role:"golem", name:"Golem de Pedra", dx:-58, dy:22, r:11, hp:240, dmg:5,
       speed:132, range:34, atkCd:1.1, xp:20, drawH:46, level:4 },
-    { role:"golem", name:"Golem de Pedra", dx:58,  dy:26, r:11, hp:240, dmg:10,
+    { role:"golem", name:"Golem de Pedra", dx:58,  dy:26, r:11, hp:240, dmg:5,
       speed:132, range:34, atkCd:1.1, xp:20, drawH:43, level:4 }
   ];
   return [
-    { role:"alpha", name:"Lobo da Sombra", dx:0,   dy:0,  r:12, hp:330, dmg:14,
+    { role:"alpha", name:"Lobo da Sombra", dx:0,   dy:0,  r:12, hp:330, dmg:7,
       speed:162, range:34, atkCd:0.9, xp:45, drawH:46, level:3 },
-    { role:"wolf", name:"Lobo da Sombra", dx:-48, dy:20, r:10, hp:195, dmg:9,
+    { role:"wolf", name:"Lobo da Sombra", dx:-48, dy:20, r:10, hp:195, dmg:4.5,
       speed:168, range:32, atkCd:0.95, xp:25, drawH:37, level:3 },
-    { role:"wolf", name:"Lobo da Sombra", dx:46,  dy:24, r:10, hp:195, dmg:9,
+    { role:"wolf", name:"Lobo da Sombra", dx:46,  dy:24, r:10, hp:195, dmg:4.5,
       speed:168, range:32, atkCd:0.95, xp:25, drawH:35, level:3 }
   ];
 }
@@ -7486,22 +7489,44 @@ function updateBot(u,dt){
   }
   moveToward(u,dest,dt,0.96);
 }
+/* corredor da rota dos minions (beta-0.1.32): eles lutam dentro da
+   lane e NÃO saem dela perseguindo herói — alvo fora do corredor só
+   apanha se já estiver no alcance do ataque (sem deslocamento);
+   minion empurrado para fora volta para a rota antes de lutar */
+var MINION_LANE_CORRIDOR = 180;
+function minionTarget(u){
+  var lane=u.lane||"mid", best=null, bd=255; /* aquisição ~como antes */
+  allUnits().forEach(function(e){
+    if(e.kind!=="minion" && e.kind!=="summon" && e.kind!=="hero") return;
+    if(!isEnemy(u,e) || isInvisible(e)) return;
+    if(!canSeeUnit(u.team,e)) return; /* arbusto/névoa escondem de verdade */
+    var d=dist(u.x,u.y,e.x,e.y)-e.r;
+    if(d>=bd) return;
+    /* fora do corredor: só conta se já dá para bater sem sair da rota */
+    if(laneDistOf(lane,e.x,e.y)>MINION_LANE_CORRIDOR && !inAtkRange(u,e)) return;
+    bd=d; best=e;
+  });
+  return best;
+}
 function updateMinion(u,dt){
   if(!u.alive) return;
   if(G.time<u.stunUntil||G.time<u.freezeUntil||G.time<u.knockUntil){ u.moving=false; return; }
-  var target=nearestEnemy(u,158,["minion","summon"]) || nearestEnemy(u,138,["hero"]);
-  /* alvo pegajoso da onda: sem trocar de minion a cada frame na multidão */
-  if(target && u.stickyTarget && u.stickyTarget!==target && u.stickyTarget.alive &&
-     G.time<u.stickyUntil && dist(u.x,u.y,u.stickyTarget.x,u.stickyTarget.y)<270 &&
-     dist(u.x,u.y,u.stickyTarget.x,u.stickyTarget.y)<dist(u.x,u.y,target.x,target.y)+55)
-    target=u.stickyTarget;
-  if(target){ u.stickyTarget=target; u.stickyUntil=G.time+1.4; }
+  var lane0=u.lane||"mid";
+  /* leash da rota: fora do corredor, volta para a lane (ponto mais
+     perto, um passo à frente) em vez de perseguir quem o puxou */
+  if(laneDistOf(lane0,u.x,u.y)>MINION_LANE_CORRIDOR){
+    var s0=laneProgress(lane0,u.x,u.y);
+    moveToward(u,lanePointAt(lane0,s0+(u.team==="blue"?40:-40)),dt,1);
+    return;
+  }
+  /* sempre o alvo MAIS PRÓXIMO (minion, invocação ou herói), sem
+     prioridade de tipo e sem alvo pegajoso */
+  var target=minionTarget(u);
   if(!target){
     var st=nearestEnemy(u,150,["tower","inhibitor","core"]);
     if(st && structureVulnerable(st)) target=st;
   }
   if(target){
-    var d=dist(u.x,u.y,target.x,target.y);
     if(!inAtkRange(u,target)) moveToward(u,target,dt,1);
     else{
       turnToward(u,Math.atan2(target.y-u.y,target.x-u.x),dt,11); u.moving=false;
@@ -7570,7 +7595,9 @@ function jungleCampAssist(victim,attacker){
   });
 }
 var JUNGLE_LEASH = 540;      /* distância máxima do covil perseguindo */
-var JUNGLE_ACQUIRE = 168;    /* aggro de proximidade (individual) */
+var JUNGLE_ACQUIRE = 84;     /* aggro de proximidade (individual):
+                                "cólera" da jungle -50% (168 -> 84),
+                                junto do dano dos monstros pela metade */
 function updateJungle(u,dt){
   if(!u.alive){ u.moving=false; return; } /* respawn é do camp inteiro */
   if(G.time<u.stunUntil||G.time<u.freezeUntil||G.time<u.knockUntil){ u.moving=false; return; }
