@@ -892,7 +892,7 @@
     background:radial-gradient(ellipse at center,rgba(0,229,255,.35),rgba(0,229,255,0) 70%)}
   .select-particles{position:absolute;inset:0;width:100%;height:100%;
     pointer-events:none;z-index:0}
-  .hero-art{position:relative;z-index:1;max-width:100%;max-height:100%;object-fit:contain;
+  .hero-art{position:relative;z-index:1;width:100%;height:100%;margin:0;object-fit:contain;object-position:50% 100%;
     filter:drop-shadow(0 14px 22px rgba(0,0,0,.65)) drop-shadow(0 0 26px rgba(0,229,255,.22));
     animation:heroArtIn .35s cubic-bezier(.34,1.4,.64,1)}
   @keyframes heroArtIn{0%{opacity:0;transform:translateY(16px) scale(.97)}
@@ -919,8 +919,8 @@
     #screenSelect .hero-grid{flex-direction:row;overflow-x:auto;overflow-y:hidden;
       flex:none;padding:2px 2px 6px}
     #screenSelect .hero-card{min-width:196px}
-    .select-center{min-height:320px}
-    .hero-art{max-height:380px}
+    .select-center{height:380px;min-height:380px}
+    .hero-art{height:100%;max-height:none}
     .select-right{overflow:visible}
   }
   body.touch-ui #screenSelect .hero-grid{max-height:none;min-height:0}
@@ -1106,7 +1106,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.18</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.19</div>
       </div>
     </section>
 
@@ -1151,7 +1151,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.18</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.19</div>
       </div>
     </section>
 
@@ -2411,7 +2411,7 @@ var app = { name:"Campeão", heroIdx:0, heroFilter:"Todos", allies:[], enemies:[
    ============================================================ */
 var SUPABASE_URL = "https://erlhymsxhfmkndstijcq.supabase.co";
 var SUPABASE_ANON_KEY = "sb_publishable_JDFC2fbOQ9RbKWzR04WraA_p5Msaznk";
-var GAME_VERSION = "beta-0.1.18";
+var GAME_VERSION = "beta-0.1.19";
 
 /* ---------- ponteiros do jogo ----------
    Só o ponteiro do Aetherna aparece (CSS acima). Na partida o estado
@@ -3543,7 +3543,7 @@ function preloadHeroArt(){
   });
 }
 
-/* ===== partículas da seleção (beta-0.1.18): brasas/faíscas subindo
+/* ===== partículas da seleção (beta-0.1.19): brasas/faíscas subindo
    atrás/ao redor da arte central, na cor do herói. Leve: rAF só com a
    tela de seleção visível, pausa fora dela/aba oculta, respeita
    prefers-reduced-motion e reduz contagem/DPR no mobile. Canvas com
