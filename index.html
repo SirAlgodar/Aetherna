@@ -872,7 +872,7 @@
   /* beta-0.1.23: lista cabe inteira sem rolar (antes o card do Sylas, com
      título em 2 linhas, estourava a altura e a barra aparecia ao selecionar
      o Thrund). Cards dividem a altura disponível em linhas iguais. */
-  #screenSelect .hero-grid{display:grid;grid-template-rows:repeat(8,minmax(0,1fr));gap:8px;flex:1;min-height:0;
+  #screenSelect .hero-grid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(8,minmax(0,1fr));gap:8px;flex:1;min-height:0;
     max-height:none;overflow:hidden;padding:2px;scrollbar-width:none}
   #screenSelect .hero-grid::-webkit-scrollbar{display:none}
   #screenSelect .hero-card{flex-direction:row;text-align:left;align-items:center;
@@ -947,23 +947,16 @@
   @keyframes heroBob{0%{transform:translateY(2px) rotate(-.35deg) scale(1)}
     45%{transform:translateY(-2px) rotate(.35deg) scale(1.006)}
     100%{transform:translateY(-2px) rotate(-.15deg) scale(1.008)}}
-  .hero-art[data-hero="kaelen"]{animation:heroArtIn .35s cubic-bezier(.34,1.4,.64,1),
-    heroIdleKaelen 3.4s ease-in-out .35s infinite alternate}
-  .hero-art[data-hero="nyxara"]{animation:heroArtIn .35s cubic-bezier(.34,1.4,.64,1),
-    heroIdleNyxara 3.1s ease-in-out .35s infinite alternate}
-  .hero-art[data-hero="lyra"]{animation:heroArtIn .35s cubic-bezier(.34,1.4,.64,1),
-    heroIdleLyra 3.8s ease-in-out .35s infinite alternate}
-  .hero-art[data-hero="riona"]{animation:heroArtIn .35s cubic-bezier(.34,1.4,.64,1),
-    heroIdleRiona 3.3s ease-in-out .35s infinite alternate}
-  .hero-art[data-hero="seraphina"]{animation:heroArtIn .35s cubic-bezier(.34,1.4,.64,1),
-    heroIdleSeraphina 4.4s ease-in-out .35s infinite alternate}
-  /* Sylas (beta-0.1.24): idle real em frames (assets/herois-idle/sylas),
+  .hero-art[data-hero="kaelen"]{animation:heroArtIn .35s cubic-bezier(.34,1.4,.64,1)}
+  .hero-art[data-hero="nyxara"]{animation:heroArtIn .35s cubic-bezier(.34,1.4,.64,1)}
+  .hero-art[data-hero="lyra"]{animation:heroArtIn .35s cubic-bezier(.34,1.4,.64,1)}
+  .hero-art[data-hero="riona"]{animation:heroArtIn .35s cubic-bezier(.34,1.4,.64,1)}
+  .hero-art[data-hero="seraphina"]{animation:heroArtIn .35s cubic-bezier(.34,1.4,.64,1)}
+  /* Todos (beta-0.1.25): idle real em frames (assets/herois-idle/{id}),
      sem idle CSS por cima — base fixa, movimento vem dos frames. */
   .hero-art[data-hero="sylas"]{animation:heroArtIn .35s cubic-bezier(.34,1.4,.64,1)}
-  .hero-art[data-hero="thrund"]{animation:heroArtIn .35s cubic-bezier(.34,1.4,.64,1),
-    heroBreathHeavy 5.2s ease-in-out .35s infinite alternate}
-  .hero-art[data-hero="vex"]{animation:heroArtIn .35s cubic-bezier(.34,1.4,.64,1),
-    heroBob 1.9s ease-in-out .35s infinite alternate}
+  .hero-art[data-hero="thrund"]{animation:heroArtIn .35s cubic-bezier(.34,1.4,.64,1)}
+  .hero-art[data-hero="vex"]{animation:heroArtIn .35s cubic-bezier(.34,1.4,.64,1)}
   .select-right{display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0;
     overflow-y:auto;overscroll-behavior:contain;padding-right:2px;
     scrollbar-color:#c9a44e #0a1428}
@@ -1173,7 +1166,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.24</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.25</div>
       </div>
     </section>
 
@@ -1218,7 +1211,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.24</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.25</div>
       </div>
     </section>
 
@@ -2478,7 +2471,7 @@ var app = { name:"Campeão", heroIdx:0, heroFilter:"Todos", allies:[], enemies:[
    ============================================================ */
 var SUPABASE_URL = "https://erlhymsxhfmkndstijcq.supabase.co";
 var SUPABASE_ANON_KEY = "sb_publishable_JDFC2fbOQ9RbKWzR04WraA_p5Msaznk";
-var GAME_VERSION = "beta-0.1.24";
+var GAME_VERSION = "beta-0.1.25";
 
 /* ---------- ponteiros do jogo ----------
    Só o ponteiro do Aetherna aparece (CSS acima). Na partida o estado
@@ -3610,12 +3603,21 @@ function preloadHeroArt(){
   });
 }
 
-/* Idle real em frames na seleção (beta-0.1.24): Sylas usa os 8 frames
+/* Idle real em frames na seleção (beta-0.1.25): Sylas usa os 8 frames
    montados do pacote em camadas (respiração + correntes + tecido),
    140ms/frame em loop, base alinhada y=590 e escala 1.02 como os
    demais. Demais heróis mantêm arte estática + idle CSS por enquanto;
    quando ganharem pacote próprio, entram em HERO_IDLE_FRAMES. */
-var HERO_IDLE_FRAMES = { sylas:{ dir:"assets/herois-idle/sylas/", count:8, ms:140 } };
+var HERO_IDLE_FRAMES = {
+  kaelen:{ dir:"assets/herois-idle/kaelen/", count:8, ms:140 },
+  nyxara:{ dir:"assets/herois-idle/nyxara/", count:8, ms:140 },
+  lyra:{ dir:"assets/herois-idle/lyra/", count:8, ms:140 },
+  riona:{ dir:"assets/herois-idle/riona/", count:8, ms:140 },
+  seraphina:{ dir:"assets/herois-idle/seraphina/", count:8, ms:140 },
+  sylas:{ dir:"assets/herois-idle/sylas/", count:8, ms:140 },
+  thrund:{ dir:"assets/herois-idle/thrund/", count:8, ms:140 },
+  vex:{ dir:"assets/herois-idle/vex/", count:8, ms:140 }
+};
 var heroIdleCache = {}, heroIdleTimer = 0;
 function preloadHeroIdle(){
   Object.keys(HERO_IDLE_FRAMES).forEach(function(id){
