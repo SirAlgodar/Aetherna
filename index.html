@@ -1166,7 +1166,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.30</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.31</div>
       </div>
     </section>
 
@@ -1211,7 +1211,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.30</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.31</div>
       </div>
     </section>
 
@@ -2471,7 +2471,7 @@ var app = { name:"Campeão", heroIdx:0, heroFilter:"Todos", allies:[], enemies:[
    ============================================================ */
 var SUPABASE_URL = "https://erlhymsxhfmkndstijcq.supabase.co";
 var SUPABASE_ANON_KEY = "sb_publishable_JDFC2fbOQ9RbKWzR04WraA_p5Msaznk";
-var GAME_VERSION = "beta-0.1.30";
+var GAME_VERSION = "beta-0.1.31";
 
 /* ---------- ponteiros do jogo ----------
    Só o ponteiro do Aetherna aparece (CSS acima). Na partida o estado
@@ -8721,6 +8721,7 @@ function buildGroundCanvas(){
     }
     g.restore();
   });
+  applyFractalGround(g);
   groundCanvas=cv;
   return cv;
 }
@@ -8919,8 +8920,304 @@ function buildGroundPolish(){
   /* grade de cor: escurece o chão para os sprites/heróis saltarem */
   g.fillStyle="rgba(6,12,22,.16)";
   g.fillRect(0,0,WORLD.w,WORLD.h);
+  applyFractalGround(g);
   groundCanvas=cv;
   return cv;
+}
+
+/* ===== visual beta-0.1.31: adaptacao 2D das 11 palavras-chave do video
+   (materiais PBR, terreno fractal, vegetacao procedural, particulas,
+   cidade/ruinas procedural, reflexos, ondas, vapor volumetrico, nuvens
+   volumetricas, raios de luz, lente anamorfica) para MOBA pixel art.
+   Tudo e decorativo: nao muda dano, hitbox nem visao. Efeitos de mundo
+   sao desenhados ANTES do fog overlay, entao a nevoa de guerra continua
+   escondendo o que deve esconder; a atmosfera de tela e uniforme e nao
+   revela inimigo nenhum. Contagens caem pela metade no mobile e o
+   movimento congela com prefers-reduced-motion. */
+var fxReducedMotion = !!(window.matchMedia &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+function fxTime(){ return fxReducedMotion ? 0 : VIEW.time; }
+function fxCount(n){ return coarsePointer ? Math.ceil(n/2) : n; }
+/* ruido de valor deterministico (fractal): grade com hash + interpolacao */
+function fxNoise(x,y,cell){
+  var gx=Math.floor(x/cell), gy=Math.floor(y/cell);
+  var fx=x/cell-gx, fy=y/cell-gy;
+  var sx=fx*fx*(3-2*fx), sy=fy*fy*(3-2*fy);
+  var a=hash2(gx,gy), b=hash2(gx+1,gy), c=hash2(gx,gy+1), d=hash2(gx+1,gy+1);
+  return a+(b-a)*sx+(c-a)*sy+(a-b-c+d)*sx*sy;
+}
+function fxFbm(x,y){
+  return fxNoise(x,y,512)*0.45 + fxNoise(x+900,y+300,256)*0.28 +
+         fxNoise(x+300,y+1200,128)*0.17 + fxNoise(x+1500,y+700,64)*0.10;
+}
+/* 2) terreno fractal + 1) brilho especular do solo, assados no chao
+   pre-renderizado (custo zero por frame) */
+function applyFractalGround(g){
+  var step=32;
+  for(var y=0;y<WORLD.h;y+=step) for(var x=0;x<WORLD.w;x+=step){
+    var n=fxFbm(x,y), sg=riverSigned(x,y);
+    if(n>0.58){ /* clareira de luz */
+      g.fillStyle=sg<0?"rgba(120,220,170,"+((n-0.58)*0.34).toFixed(3)+")"
+                      :"rgba(255,150,80,"+((n-0.58)*0.30).toFixed(3)+")";
+      g.beginPath(); g.ellipse(x+16,y+16,30,19,0,0,Math.PI*2); g.fill();
+    } else if(n<0.42){ /* sombra de relevo */
+      g.fillStyle="rgba(2,6,14,"+((0.42-n)*0.5).toFixed(3)+")";
+      g.beginPath(); g.ellipse(x+16,y+16,30,19,0,0,Math.PI*2); g.fill();
+    }
+    /* especular: pontinhos de mineral/poeira brilhando no solo */
+    var h=hash2(x*0.37,y*0.73);
+    if(h>0.93){
+      g.fillStyle=sg<0?"rgba(190,240,255,.5)":"rgba(255,190,120,.45)";
+      g.fillRect(x+8+h*14,y+10,3,2);
+    }
+  }
+  /* vinco de relevo: linhas de contorno suaves seguindo o ruido */
+  g.strokeStyle="rgba(0,0,0,.16)"; g.lineWidth=2;
+  for(var cy=64;cy<WORLD.h;cy+=64){
+    g.beginPath();
+    for(var cx=0;cx<=WORLD.w;cx+=64){
+      var yy=cy+(fxFbm(cx,cy)-0.5)*72;
+      if(cx===0) g.moveTo(cx,yy); else g.lineTo(cx,yy);
+    }
+    g.stroke();
+  }
+}
+/* 3) vegetacao procedural decorativa + 5) detalhes de ruina procedural:
+   gerados uma vez, deterministicos, fora de lane/rio/base/camp/altar */
+var fxVeg=[], fxRubble=[];
+(function buildFxDecor(){
+  var rnd=mulberry(20261230);
+  var tries=0;
+  while(fxVeg.length<460 && tries<460*40){
+    tries++;
+    var x=40+rnd()*(WORLD.w-80), y=48+rnd()*(WORLD.h-88);
+    if(inRiver(x,y) || laneDist(x,y)<88) continue;
+    if(dist(x,y,BASE.blue.x,BASE.blue.y)<225 || dist(x,y,BASE.red.x,BASE.red.y)<225) continue;
+    var bad=false;
+    for(var i=0;i<CAMPS.length;i++) if(dist(x,y,CAMPS[i].x,CAMPS[i].y)<145) bad=true;
+    for(var j=0;j<ALTARS.length;j++) if(dist(x,y,ALTARS[j].x,ALTARS[j].y)<155) bad=true;
+    if(bad || wallDist(x,y)<26) continue;
+    /* densidade guiada pelo ruido fractal: moitas agrupadas, nao salpicadas */
+    if(fxFbm(x,y)<0.44 && rnd()>0.25) continue;
+    fxVeg.push({x:x,y:y,s:0.65+rnd()*0.9,seed:rnd()*20,red:riverSigned(x,y)>60,
+      kind:rnd()>0.78?"flower":(rnd()>0.5?"tuft":"fern")});
+  }
+  decor.ruins.concat(decor.statues).concat(decor.arches).forEach(function(r){
+    var cx=r.x+(r.w?r.w/2:0), cy=r.y+(r.h?r.h:0);
+    for(var k=0;k<7;k++){
+      var a=hash2(cx,k*3.1)*Math.PI*2, d=26+hash2(k,cy)*64;
+      var rx=cx+Math.cos(a)*d, ry=cy+Math.sin(a)*d*0.55+8;
+      if(inRiver(rx,ry) || laneDist(rx,ry)<70) continue;
+      fxRubble.push({x:rx,y:ry,s:0.6+hash2(k*7,cx)*1.1,seed:hash2(cx,cy+k)*20,
+        red:riverSigned(rx,ry)>60, column:hash2(k,cx+cy)>0.72});
+    }
+  });
+})();
+function drawFxVeg(v){
+  var X=sx(v.x),Y=sy(v.y),s=v.s,t=fxTime();
+  if(X<-40||X>VIEW_W+40||Y<-50||Y>VIEW_H+40) return;
+  var sway=Math.sin(t*1.6+v.seed*3)*2.4*s;
+  var c1=v.red?"#4a3520":"#17453c", c2=v.red?"#6b4e2a":"#1f5a42", c3=v.red?"#a8845c":"#2b8a6a";
+  ellipse(X,Y+2,11*s,3.6*s,"rgba(0,0,0,.35)");
+  for(var i=-2;i<=2;i++){
+    var hgt=(v.kind==="fern"?17:13)*s*(1-Math.abs(i)*0.16);
+    ctx.strokeStyle=i%2?c2:c1; ctx.lineWidth=2.2*s; ctx.lineCap="round";
+    ctx.beginPath(); ctx.moveTo(X+i*4*s,Y+2);
+    ctx.quadraticCurveTo(X+i*5*s+sway*0.4,Y-hgt*0.6,X+i*7*s+sway,Y-hgt);
+    ctx.stroke();
+    if(v.kind==="fern") rect(X+i*7*s+sway-1.5,Y-hgt-2,3,3,c3);
+  }
+  if(v.kind==="flower"){
+    rect(X+sway-2,Y-15*s,5,5,v.red?"#ff9a5c":"#ffb7d9");
+    rect(X+sway,Y-13*s,2,2,"#ffd75e");
+    rect(X-8*s+sway*0.6,Y-11*s,4,4,v.red?"#c95a3a":"#b7d9ff");
+  }
+  if(v.red && hash2(v.seed,4)>0.6) rect(X+6*s,Y-6*s,2.5,2.5,"#FF8C00");
+}
+function drawFxRubble(r){
+  var X=sx(r.x),Y=sy(r.y),s=r.s;
+  if(X<-45||X>VIEW_W+45||Y<-60||Y>VIEW_H+45) return;
+  var stone=r.red?"#55424a":"#5d6a7a", light=r.red?"#7a5c60":"#8a99ab", dark=r.red?"#33242a":"#39424f";
+  ellipse(X,Y+3,15*s,5*s,"rgba(0,0,0,.42)");
+  if(r.column){ /* coluna tombada com aneis */
+    ctx.save(); ctx.translate(X,Y); ctx.rotate((hash2(r.seed,2)-0.5)*0.5);
+    rect(-19*s,-7*s,38*s,11*s,stone); rect(-19*s,-7*s,38*s,4*s,light);
+    for(var i=-2;i<=2;i++) rect(i*8*s-1,-7*s,2.4,11*s,"rgba(10,14,22,.5)");
+    rect(17*s,-9*s,6*s,15*s,dark); rect(17*s,-9*s,6*s,4*s,light);
+    ctx.restore();
+  } else { /* entulho: blocos com luz de topo (material) */
+    rect(X-13*s,Y-6*s,17*s,9*s,stone); rect(X-13*s,Y-6*s,17*s,3*s,light);
+    rect(X+2*s,Y-10*s,13*s,12*s,dark);  rect(X+2*s,Y-10*s,13*s,3.5*s,stone);
+    rect(X-5*s,Y-14*s,9*s,8*s,light);   rect(X-5*s,Y-14*s,9*s,2.5*s,"#d7e4f2");
+    if(r.red) rect(X+6*s,Y-4*s,3,3,"rgba(255,140,0,.8)");
+    else rect(X-10*s,Y-3*s,7*s,4*s,"#2e6b52");
+  }
+}
+/* 1) materiais: verniz especular + luz de borda nas estruturas e
+   cristais visiveis (so quem ja esta visivel; nao revela nada) */
+function drawMaterialSheen(){
+  var t=fxTime();
+  decor.crystals.forEach(function(c){
+    if(!decorVisible(c.x,c.y)) return;
+    var X=sx(c.x),Y=sy(c.y),s=c.s||1;
+    var tw=0.5+0.5*Math.sin(t*2.8+c.seed*5);
+    ctx.save(); ctx.globalAlpha=0.35+tw*0.5;
+    rect(X-1,Y-34*s,2.4,15*s,"#ffffff");
+    rect(X-6*s,Y-27*s,12*s,2,"#ffffff");
+    ctx.restore();
+  });
+  if(!G) return;
+  G.structures.forEach(function(u){
+    if(!u.alive) return;
+    if(u.team!=="blue" && !canSeeUnit("blue",u)) return;
+    var X=sx(u.x),Y=sy(u.y);
+    if(X<-130||X>VIEW_W+130||Y<-190||Y>VIEW_H+130) return;
+    var hgt=u.kind==="core"?150:u.kind==="inhibitor"?106:154;
+    var col=u.team==="red"?"255,120,90":"140,230,255";
+    /* faixa de luz descendo pelo corpo (verniz) */
+    var ph=((t*0.14+u.id*0.23)%1.6)-0.3;
+    if(ph>0&&ph<1){
+      var gx=X-hgt*0.32+ph*hgt*0.64;
+      var gr=ctx.createLinearGradient(gx-16,0,gx+16,0);
+      gr.addColorStop(0,"rgba("+col+",0)");
+      gr.addColorStop(0.5,"rgba("+col+",.20)");
+      gr.addColorStop(1,"rgba("+col+",0)");
+      ctx.save(); ctx.globalCompositeOperation="lighter";
+      ctx.fillStyle=gr; ctx.fillRect(gx-16,Y-hgt+8,32,hgt-6);
+      ctx.restore();
+    }
+    /* luz de borda no topo + faisca no cristal */
+    ctx.save(); ctx.globalAlpha=0.5+0.3*Math.sin(t*2.4+u.id);
+    rect(X-2,Y-hgt+2,4,10,"#ffffff");
+    rect(X-7,Y-hgt+6,14,2.4,"rgba("+col+",.9)");
+    ctx.restore();
+  });
+}
+/* 6) reflexos + 7) ondas do rio: brilho especular em movimento e
+   linhas de onda senoidais descendo a correnteza */
+function drawRiverFx(){
+  var t=fxTime();
+  /* reflexo das margens: faixa clara tremulando junto as bordas */
+  [-58,58].forEach(function(off){
+    ctx.save();
+    ctx.strokeStyle=off<0?"rgba(0,229,255,.20)":"rgba(255,120,80,.16)";
+    ctx.lineWidth=7; ctx.lineCap="round";
+    ctx.beginPath();
+    var started=false;
+    for(var rt=-1280;rt<=1280;rt+=46){
+      var rp=riverPoint(rt);
+      var wob=Math.sin(t*2.1+rt*0.02+off)*4;
+      var wx=rp.x+RIVER.nx*(off+wob), wy=rp.y+RIVER.ny*(off+wob);
+      var X=sx(wx),Y=sy(wy);
+      if(X<-80||X>VIEW_W+80||Y<-80||Y>VIEW_H+80||inBridge(wx,wy)){ started=false; continue; }
+      if(!started){ ctx.moveTo(X,Y); started=true; } else ctx.lineTo(X,Y);
+    }
+    ctx.stroke(); ctx.restore();
+  });
+  /* ondas: 3 fileiras senoidais com fase descendo o rio */
+  for(var row=-1;row<=1;row++){
+    ctx.save();
+    ctx.strokeStyle="rgba(174,232,255,"+(row===0?0.34:0.2)+")";
+    ctx.lineWidth=2; ctx.lineCap="round";
+    ctx.beginPath();
+    var on=false;
+    for(var rt2=-1280;rt2<=1280;rt2+=30){
+      var p=riverPoint(rt2);
+      var off2=row*34+Math.sin(rt2*0.045-t*3.2+row*2.1)*9;
+      var wx2=p.x+RIVER.nx*off2, wy2=p.y+RIVER.ny*off2;
+      var X2=sx(wx2),Y2=sy(wy2);
+      if(X2<-60||X2>VIEW_W+60||Y2<-60||Y2>VIEW_H+60||inBridge(wx2,wy2)){ on=false; continue; }
+      if(!on){ ctx.moveTo(X2,Y2); on=true; } else ctx.lineTo(X2,Y2);
+    }
+    ctx.stroke(); ctx.restore();
+  }
+  /* cintilacao especular (glints) */
+  var n=fxCount(46);
+  for(var i=0;i<n;i++){
+    var rt3=-1240+((hash2(i,61)*2480 + t*36*(0.6+hash2(i,7)))%2480);
+    var p3=riverPoint(rt3), off3=(hash2(i,13)-0.5)*104;
+    var wx3=p3.x+RIVER.nx*off3, wy3=p3.y+RIVER.ny*off3;
+    if(inBridge(wx3,wy3)) continue;
+    var X3=sx(wx3),Y3=sy(wy3);
+    if(X3<-30||X3>VIEW_W+30||Y3<-30||Y3>VIEW_H+30) continue;
+    var tw=0.5+0.5*Math.sin(t*5+i*2.7);
+    if(tw<0.55) continue;
+    ctx.save(); ctx.globalAlpha=(tw-0.55)*1.6;
+    rect(X3-7,Y3,14,2,"#e8fbff"); rect(X3-1,Y3-3,2.4,7,"#ffffff");
+    ctx.restore();
+  }
+}
+/* 4) particulas ambientais do mapa: folhas/petalas no lado azul,
+   brasas/cinzas no vermelho, ancoradas no mundo (a nevoa as apaga) */
+function drawAmbientParticles(){
+  var t=fxTime(), n=fxCount(90);
+  for(var i=0;i<n;i++){
+    var seed=i*17.31;
+    var spanX=VIEW_W+160, spanY=VIEW_H+160;
+    var drift=t*(9+hash2(i,3)*13);
+    var lx=((hash2(i,11)*spanX + drift)%spanX)-80;
+    var fall=t*(5+hash2(i,5)*8);
+    var ly=((hash2(i,23)*spanY + fall)%spanY)-80;
+    var wx=VIEW.cam.x+lx, wy=VIEW.cam.y+ly;
+    var red=riverSigned(wx,wy)>40;
+    var sway=Math.sin(t*1.8+seed)*7;
+    var X=lx+sway, Y=ly+Math.cos(t*1.3+seed)*4;
+    var tw=0.45+0.55*Math.abs(Math.sin(t*1.5+seed));
+    ctx.save(); ctx.globalAlpha=tw*0.8;
+    ctx.translate(X,Y); ctx.rotate(Math.sin(t*2.2+seed)*0.9);
+    if(red){ /* brasa */
+      rect(-2.2,-1.2,4.4,2.4,"#ffb26a"); rect(-1,-2.6,2,5.2,"rgba(255,140,0,.75)");
+    } else { /* folha */
+      ctx.fillStyle=hash2(i,31)>0.5?"#5ac98a":"#ffb7d9";
+      ctx.beginPath(); ctx.ellipse(0,0,4.2,2.1,0.6,0,Math.PI*2); ctx.fill();
+      rect(-3.4,-0.7,6.8,1.2,"rgba(255,255,255,.55)");
+    }
+    ctx.restore();
+  }
+}
+/* 8) vapor volumetrico: camadas macias sobre rio e baixadas da jungle */
+function drawVolumetricMist(){
+  var t=fxTime(), layers=fxCount(7);
+  for(var i=0;i<layers;i++){
+    var base=riverPoint(-1050+i*340);
+    var drift=Math.sin(t*0.07+i*1.7)*70 + t*4%(WORLD.w);
+    var wx=((base.x+drift)%(WORLD.w+500))-250;
+    var wy=base.y+Math.cos(t*0.09+i*2.3)*46;
+    var X=sx(wx),Y=sy(wy);
+    if(X<-420||X>VIEW_W+420||Y<-160||Y>VIEW_H+160) continue;
+    var red=riverSigned(wx,wy)>0;
+    for(var k=0;k<3;k++){
+      var r=150+k*95, a=0.075-k*0.02;
+      var g=ctx.createRadialGradient(X,Y,8,X,Y,r);
+      var col=red?"255,170,140":"170,220,255";
+      g.addColorStop(0,"rgba("+col+","+a+")");
+      g.addColorStop(1,"rgba("+col+",0)");
+      ctx.save(); ctx.fillStyle=g;
+      ctx.beginPath(); ctx.ellipse(X,Y,r,r*0.34,0,0,Math.PI*2); ctx.fill();
+      ctx.restore();
+    }
+  }
+}
+/* 9) nuvens volumetricas (sombra): manchas grandes e lentas no solo */
+function drawCloudShadows(){
+  var t=fxTime(), n=fxCount(5);
+  for(var i=0;i<n;i++){
+    var spanX=WORLD.w+900, spanY=WORLD.h+600;
+    var wx=((hash2(i,41)*spanX + t*(11+i*3))%spanX)-450;
+    var wy=((hash2(i,53)*spanY + t*4.5)%spanY)-300;
+    var X=sx(wx),Y=sy(wy), r=300+hash2(i,7)*240;
+    if(X<-r||X>VIEW_W+r||Y<-r*0.6||Y>VIEW_H+r*0.6) continue;
+    var g=ctx.createRadialGradient(X,Y,10,X,Y,r);
+    g.addColorStop(0,"rgba(3,6,16,.20)");
+    g.addColorStop(0.65,"rgba(3,6,16,.11)");
+    g.addColorStop(1,"rgba(3,6,16,0)");
+    ctx.save(); ctx.fillStyle=g;
+    ctx.beginPath(); ctx.ellipse(X,Y,r,r*0.52,0.35,0,Math.PI*2); ctx.fill();
+    /* borda de luz da nuvem do lado do sol */
+    ctx.globalAlpha=0.05; ctx.fillStyle="#cfeaff";
+    ctx.beginPath(); ctx.ellipse(X-r*0.16,Y-r*0.2,r*0.8,r*0.4,0.35,0,Math.PI*2); ctx.fill();
+    ctx.restore();
+  }
 }
 function drawGround(){
   var cam=VIEW.cam, t=VIEW.time;
@@ -10788,6 +11085,8 @@ function render(now){
   decor.arches.forEach(function(ar){ if(decorVisible(ar.x,ar.y)) drawables.push({y:ar.y,fn:function(){drawArch(ar);}}); });
   BRIDGES.forEach(function(b){ drawables.push({y:b.y+b.wid/2+2,fn:function(){drawBridgeFront(b);}}); });
   BRUSH.forEach(function(b){ if(decorVisible(b.x,b.y)) drawables.push({y:b.y-8,fn:function(){drawBrushBack(b);}}); });
+  fxVeg.forEach(function(v,i){ if((!coarsePointer||i%2===0) && decorVisible(v.x,v.y)) drawables.push({y:v.y,fn:function(){drawFxVeg(v);}}); });
+  fxRubble.forEach(function(r){ if(decorVisible(r.x,r.y)) drawables.push({y:r.y,fn:function(){drawFxRubble(r);}}); });
   if(G){
     G.telegraphs.forEach(function(tg){
       if(pointVisibleTo("blue",tg.x,tg.y)) drawables.push({y:tg.y-650,fn:function(){drawTelegraph(tg);}});
@@ -10842,6 +11141,8 @@ function render(now){
   drawables.forEach(function(d){ d.fn(); });
   /* mato da frente sobre os pés de quem está dentro do arbusto */
   BRUSH.forEach(function(b){ if(decorVisible(b.x,b.y)) drawBrushFront(b); });
+  if(!G){ drawRiverFx(); drawCloudShadows(); drawVolumetricMist();
+    drawAmbientParticles(); drawMaterialSheen(); }
 
   if(G){
     /* correntes, arrasto e mira do Sniper */
@@ -11022,6 +11323,11 @@ function render(now){
       }
       ctx.restore();
     });
+    drawRiverFx();
+    drawCloudShadows();
+    drawVolumetricMist();
+    drawAmbientParticles();
+    drawMaterialSheen();
     drawFogOverlay();
     drawCommandMarkers();
     drawHiddenIndicator();
@@ -11095,6 +11401,14 @@ function render(now){
       ctx.moveTo(gx+sway,-10); ctx.lineTo(gx+44+sway,-10);
       ctx.lineTo(gx+168+sway,280); ctx.lineTo(gx+96+sway,280);
       ctx.closePath(); ctx.fill();
+      /* poeira dourada flutuando dentro do feixe */
+      for(var dm=0;dm<7;dm++){
+        var dph=((fxTime()*0.05+hash2(gi,dm))%1);
+        var dxp=gx+sway+30+dph*86+(hash2(dm,gi)-0.5)*30;
+        var dyp=dph*270;
+        ctx.fillStyle="rgba(255,240,200,.8)";
+        ctx.fillRect(dxp,dyp,1.7,1.7);
+      }
     }
     ctx.restore();
   }
@@ -11127,6 +11441,23 @@ function render(now){
   var vg=ctx.createRadialGradient(240,135,105,240,135,325);
   vg.addColorStop(0,"rgba(0,0,0,0)"); vg.addColorStop(0.72,"rgba(2,4,12,.28)"); vg.addColorStop(1,"rgba(2,4,12,.68)");
   ctx.fillStyle=vg; ctx.fillRect(0,0,480,270);
+  /* 11) lente anamorfica: streak horizontal sutil + franja cromatica
+     nas bordas (ciano a esquerda, vermelho a direita) */
+  ctx.save(); ctx.globalCompositeOperation="lighter";
+  var flareY=118+Math.sin(fxTime()*0.22)*16;
+  var fg=ctx.createLinearGradient(0,0,480,0);
+  fg.addColorStop(0,"rgba(0,229,255,0)");
+  fg.addColorStop(0.5,"rgba("+(biome>0.5?"255,150,110":"150,230,255")+","+(0.05+0.02*Math.sin(fxTime()*0.8))+")");
+  fg.addColorStop(1,"rgba(255,65,54,0)");
+  ctx.fillStyle=fg; ctx.fillRect(0,flareY,480,2.2);
+  ctx.fillStyle="rgba(255,255,255,.05)"; ctx.fillRect(0,flareY+0.6,480,0.9);
+  var edgeL=ctx.createLinearGradient(0,0,26,0);
+  edgeL.addColorStop(0,"rgba(0,229,255,.10)"); edgeL.addColorStop(1,"rgba(0,229,255,0)");
+  ctx.fillStyle=edgeL; ctx.fillRect(0,0,26,270);
+  var edgeR=ctx.createLinearGradient(480,0,454,0);
+  edgeR.addColorStop(0,"rgba(255,65,54,.10)"); edgeR.addColorStop(1,"rgba(255,65,54,0)");
+  ctx.fillStyle=edgeR; ctx.fillRect(454,0,26,270);
+  ctx.restore();
   if(G && G.player.alive && G.player.hp/G.player.maxHp<0.3 && !G.over){
     ctx.save(); ctx.globalAlpha=0.16+Math.sin(VIEW.time*6)*0.07; ctx.fillStyle="#FF4136";
     ctx.fillRect(0,0,480,10); ctx.fillRect(0,260,480,10); ctx.fillRect(0,0,10,270); ctx.fillRect(470,0,10,270);
