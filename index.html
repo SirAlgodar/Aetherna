@@ -409,7 +409,7 @@
   .talent-card .t-name{font-family:"Press Start 2P",monospace;font-size:11px;line-height:1.7;color:var(--gold)}
   .talent-card .t-desc{color:var(--muted);font-size:19px}
   .talent-card .t-key{color:var(--accent);border:1px solid var(--accent);padding:0 10px;font-size:17px}
-  /* placar de estatísticas (beta-0.1.34): segurar TAB no desktop */
+  /* placar de estatísticas (beta-0.1.35): segurar TAB no desktop */
   #statsOverlay{background:rgba(4,6,16,.55);pointer-events:none;z-index:30}
   #statsOverlay .modal-card{max-width:860px;background:rgba(10,16,34,.97);border-color:#3a5f96;box-shadow:0 0 34px rgba(0,229,255,.25)}
   .stats-table{width:100%;border-collapse:collapse;font-size:18px;color:var(--ink)}
@@ -423,6 +423,14 @@
   .stats-table tr.is-player td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
   .stats-table .dead{opacity:.55}
   .stats-table .lvl{color:var(--muted);font-size:15px}
+  #statsOverlay .modal-card{pointer-events:auto}
+  .stats-tabs{display:flex;gap:8px;justify-content:center;margin:0 0 10px}
+  .stats-tab{font-family:"Press Start 2P",monospace;font-size:10px;padding:8px 14px;background:#0f3460;color:#9fc6e8;border:2px solid #3a5f96;cursor:pointer}
+  .stats-tab.on{color:#0a192f;background:var(--gold);border-color:var(--gold)}
+  .talents-table td{text-align:left;font-size:14px;line-height:1.25;vertical-align:top}
+  .talents-table th{text-align:left}
+  .talents-table .ult-hidden{color:#ff8a80;font-family:"Press Start 2P",monospace;font-size:11px}
+  .talents-table .empty{color:var(--muted)}
   #deathOverlay{background:rgba(30,2,8,.45);pointer-events:none}
   #deathOverlay .death-box{text-align:center}
   #deathOverlay .d-title{font-family:"Press Start 2P",monospace;color:#ff8a80;font-size:clamp(16px,3.4vw,26px);text-shadow:3px 3px 0 #000}
@@ -1086,7 +1094,11 @@
       <!-- estatísticas da partida: segurar TAB (desktop) -->
       <div class="modal" id="statsOverlay" role="dialog" aria-label="Estatísticas da partida">
         <div class="modal-card">
-          <h3>ESTATÍSTICAS</h3>
+          <h3 id="statsTitle">ESTATÍSTICAS</h3>
+          <div class="stats-tabs">
+            <button type="button" class="stats-tab on" id="statsTabStats">ESTATÍSTICAS</button>
+            <button type="button" class="stats-tab" id="statsTabTalents">TALENTOS</button>
+          </div>
           <p class="sub" id="statsSub"></p>
           <div id="statsBody"></div>
         </div>
@@ -1188,7 +1200,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.34</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.35</div>
       </div>
     </section>
 
@@ -1233,7 +1245,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.34</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.35</div>
       </div>
     </section>
 
@@ -2521,7 +2533,7 @@ var app = { name:"Campeão", heroIdx:0, heroFilter:"Todos", allies:[], enemies:[
    ============================================================ */
 var SUPABASE_URL = "https://erlhymsxhfmkndstijcq.supabase.co";
 var SUPABASE_ANON_KEY = "sb_publishable_JDFC2fbOQ9RbKWzR04WraA_p5Msaznk";
-var GAME_VERSION = "beta-0.1.34";
+var GAME_VERSION = "beta-0.1.35";
 
 /* ---------- ponteiros do jogo ----------
    Só o ponteiro do Aetherna aparece (CSS acima). Na partida o estado
@@ -4473,9 +4485,11 @@ function makeHero(def, team, x, y, isPlayer){
   u.armor = def.armor||0; u.mr = def.mr||0;
   u.wardCharges = heroHasWard(def) ? 2 : 0; u.wardRecharge = 0;
   u.abilityCd = rand(2.5,5.5);
-  /* estatísticas individuais da partida (placar TAB, beta-0.1.34):
+  /* estatísticas individuais da partida (placar TAB, beta-0.1.35):
      todos os heróis/bots contam; cura só quem tem habilidade de cura */
   u.matchStats = {kills:0,deaths:0,assists:0,damage:0,damageTaken:0,healing:0};
+  u.chosenTalents = {}; /* nível -> {choice,icon,name} p/ aba Talentos do TAB */
+  u.ultRevealed = false; /* Ultimate inimiga só aparece após uso visto por aliado */
   return u;
 }
 function makeStructure(kind, team, x, y, lane, tier){
@@ -5887,6 +5901,8 @@ function openTalent(){
 }
 function applyTalent(u,level,idx,silent){
   var t = talentsFor(u.def)[level][idx];
+  if(!u.chosenTalents) u.chosenTalents={};
+  u.chosenTalents[level]={choice:idx,icon:t.icon,name:t.name};
   u.flags[t.fx]=true;
   var m = G.mods;
   switch(t.fx){
@@ -6320,6 +6336,9 @@ function castAbilityFor(u,key,aim){
     {shape:castShape,angle:ang,spread:1.25,lift:20,grav:castShape==="dust"?30:-8,drag:2});
   castTelegraph(u,key,aim,ang,releaseDelay+0.06);
   if(key==="R"){
+    /* Ultimate inimiga revelada p/ sempre se executada na visão aliada
+       (herói/minion/torre/sentinela via pointVisibleTo) */
+    if(u.team!=="blue" && pointVisibleTo("blue",u.x,u.y)) u.ultRevealed=true;
     u.ultUntil=G.time+0.8;
     var ultName=(u.ultChoice==="A"?u.def.ultA:u.def.ultB)[0];
     floater(u.x,u.y-38,ultName.toUpperCase(),u.castColor,19);
@@ -12070,15 +12089,24 @@ document.addEventListener("pointerdown",function(e){
 if(coarsePointer) setTouchUI(true);
 updateOrientation();
 
-/* placar TAB (beta-0.1.34): segurar mostra, soltar fecha (desktop) */
+/* placar TAB (beta-0.1.35): segurar mostra, soltar fecha (desktop) */
 var HEALER_IDS = {kaelen:1, lyra:1, seraphina:1, elowen:1};
 var statsHeld = false;
+var statsTab = "stats"; /* "stats" | "talents" */
+function setStatsTab(tab){
+  statsTab = tab==="talents" ? "talents" : "stats";
+  $("statsTabStats").classList.toggle("on",statsTab==="stats");
+  $("statsTabTalents").classList.toggle("on",statsTab==="talents");
+  $("statsTitle").textContent = statsTab==="talents" ? "TALENTOS" : "ESTATÍSTICAS";
+  if(statsHeld) renderStats();
+}
 function fmtStat(v){ return Math.round(v).toLocaleString("pt-BR"); }
 function renderStats(){
   if(!G) return;
   var mm=Math.floor(G.time/60), ss=Math.floor(G.time%60);
   $("statsSub").textContent = "Azul "+G.kills.blue+" × "+G.kills.red+" Vermelho · "+
-    mm+":"+(ss<10?"0":"")+ss+" · solte TAB para fechar";
+    mm+":"+(ss<10?"0":"")+ss+" · clique ou tecla T alterna · solte TAB para fechar";
+  if(statsTab==="talents"){ renderTalentsTab(); return; }
   var html='<table class="stats-table"><thead><tr><th>Herói</th><th>Abates</th><th>Mortes</th>'+
     '<th>Assist.</th><th>Dano causado</th><th>Dano recebido</th><th>Cura dada</th></tr></thead><tbody>';
   ["blue","red"].forEach(function(team){
@@ -12095,11 +12123,37 @@ function renderStats(){
   });
   $("statsBody").innerHTML = html+'</tbody></table>';
 }
+function renderTalentsTab(){
+  var html='<table class="stats-table talents-table"><thead><tr><th>Herói</th>'+
+    TALENT_LEVELS.map(function(lv){return '<th>Nv.'+lv+(lv===10?" ⭐":"")+'</th>';}).join("")+
+    '</tr></thead><tbody>';
+  ["blue","red"].forEach(function(team){
+    html+='<tr class="team-head '+(team==="blue"?"blue-head":"red-head")+'"><td colspan="8">'+
+      (team==="blue"?"🔵 TIME AZUL":"🔴 TIME VERMELHO")+'</td></tr>';
+    G.heroes.filter(function(h){return h.team===team;}).forEach(function(h){
+      html+='<tr class="'+(h.isPlayer?"is-player":"")+(h.alive?"":" dead")+'">'+
+        '<td>'+(h.isPlayer?"⭐ ":"")+h.name+' <span class="lvl">nv.'+h.level+'</span></td>';
+      TALENT_LEVELS.forEach(function(lv){
+        var t=h.chosenTalents && h.chosenTalents[lv];
+        if(!t){ html+='<td class="empty">—</td>'; return; }
+        if(lv===10 && team!=="blue" && !h.ultRevealed){
+          html+='<td class="ult-hidden" title="Ultimate ainda não vista em ação">???</td>'; return;
+        }
+        html+='<td>'+t.icon+" "+t.name+'</td>';
+      });
+      html+='</tr>';
+    });
+  });
+  $("statsBody").innerHTML = html+'</tbody></table>'+
+    '<p class="sub" style="margin:8px 0 0;font-size:16px">Ultimate inimiga (???) é revelada quando usada na frente de um aliado.</p>';
+}
 function setStatsOverlay(on){
   statsHeld = !!on;
   if(on) renderStats();
   $("statsOverlay").classList.toggle("on", !!on);
 }
+$("statsTabStats").addEventListener("click",function(){ setStatsTab("stats"); });
+$("statsTabTalents").addEventListener("click",function(){ setStatsTab("talents"); });
 function togglePause(force){
   if(!G || G.over || G.talentOpen) return;
   G.paused = typeof force==="boolean" ? force : !G.paused;
@@ -12116,6 +12170,11 @@ document.addEventListener("keydown",function(e){
   if(e.key==="Tab"){
     e.preventDefault();
     if(G && !touchUI && !e.repeat) setStatsOverlay(true);
+    return;
+  }
+  if(statsHeld && key==="t" && !e.repeat){
+    e.preventDefault();
+    setStatsTab(statsTab==="talents"?"stats":"talents");
     return;
   }
   if(!G) return;
