@@ -1454,6 +1454,12 @@ var SFX_DEFS = {
   bird:     { cat:"ambient",  prio:0, notes:[[2100,0.09,"sine",0.011,2600,0],[2400,0.08,"sine",0.009,1900,0.14]] },
   water:    { cat:"ambient",  prio:0, notes:[[340,0.5,"sine",0.012,210,0],[520,0.4,"triangle",0.007,330,0.12]] }
 };
+/* Reforço de volume: as notas de SFX_DEFS são baixas (pico 0.007–0.06)
+   e sumiam em volume normal. O ganho vem DEPOIS do masterGain, então
+   volume e mudo seguem iguais e o equilíbrio entre efeitos se mantém;
+   o compressor segura os picos quando muitas vozes somam. Ele também
+   aplica ganho próprio (makeup): o reforço real passa de SFX_BOOST. */
+var SFX_BOOST = 3;
 /* Safari/iOS/macOS (beta-0.1.6): o AudioContext só destrava se for
    criado/retomado DENTRO de um gesto do usuário — criado fora dele
    (nível, ambiente, abertura de talento) ele nasce "suspended" (ou
@@ -1469,7 +1475,12 @@ function createAudioCtx(){
   audioCtx = new AC();
   masterGain = audioCtx.createGain();
   masterGain.gain.value = soundOn ? masterVolume : 0;
-  masterGain.connect(audioCtx.destination);
+  var boost = audioCtx.createGain(), limiter = audioCtx.createDynamicsCompressor();
+  boost.gain.value = SFX_BOOST;
+  limiter.threshold.value = -12; limiter.knee.value = 6; limiter.ratio.value = 12;
+  limiter.attack.value = 0.003; limiter.release.value = 0.15;
+  masterGain.connect(boost); boost.connect(limiter);
+  limiter.connect(audioCtx.destination);
   audioCtx.onstatechange = function(){
     if(audioCtx && audioCtx.state === "running") audioUnlocked = true;
   };
