@@ -427,6 +427,19 @@
   .stats-tabs{display:flex;gap:8px;justify-content:center;margin:0 0 10px}
   .stats-tab{font-family:"Press Start 2P",monospace;font-size:10px;padding:8px 14px;background:#0f3460;color:#9fc6e8;border:2px solid #3a5f96;cursor:pointer}
   .stats-tab.on{color:#0a192f;background:var(--gold);border-color:var(--gold)}
+  /* placar no toque: botão 📊 na fileira superior abre/fecha e o ✕ no
+     cartão fecha (aberto, o cartão cobre o botão do HUD). Cabeçalho e
+     abas ficam fixos e só a tabela rola. Desktop não muda. */
+  #statsClose{position:absolute;top:8px;right:8px;width:48px;height:48px;z-index:1;
+    background:#0f3460;color:#fff;border:2px solid #3a5f96;font-size:20px;cursor:pointer}
+  body.touch-ui #btnStats[aria-pressed="true"]{border-color:var(--gold);color:#fff}
+  body.touch-ui #statsOverlay .modal-card{position:relative;display:flex;flex-direction:column;overflow:hidden}
+  body.touch-ui #statsBody{overflow-y:auto;min-height:0}
+  body.touch-ui .stats-tab{min-height:48px;padding:10px 18px}
+  body.touch-ui #statsOverlay .sub{font-size:16px;margin-bottom:6px}
+  body.touch-ui .stats-table{font-size:15px}
+  body.touch-ui .stats-table td{padding:3px 4px}
+  body.touch-ui .talents-table td{font-size:13px}
   .talents-table td{text-align:left;font-size:14px;line-height:1.25;vertical-align:top}
   .talents-table th{text-align:left}
   .talents-table .ult-hidden{color:#ff8a80;font-family:"Press Start 2P",monospace;font-size:11px}
@@ -1036,6 +1049,7 @@
           <button type="button" id="btnRestart">↻ Reiniciar</button>
           <button type="button" id="btnSound" title="Som ligado/desligado">🔊 Som</button>
           <button type="button" id="btnFullscreen" class="only-touch" aria-label="Tela cheia">⛶</button>
+          <button type="button" id="btnStats" class="only-touch" aria-label="Estatísticas e talentos da partida" aria-pressed="false" title="Estatísticas / Talentos">📊</button>
         </div>
         <div class="top-hud" id="topHud"></div>
         <div id="banner"></div>
@@ -1091,9 +1105,10 @@
           </div>
         </div>
       </div>
-      <!-- estatísticas da partida: segurar TAB (desktop) -->
+      <!-- estatísticas da partida: segurar TAB (desktop) ou botão 📊 (toque) -->
       <div class="modal" id="statsOverlay" role="dialog" aria-label="Estatísticas da partida">
         <div class="modal-card">
+          <button type="button" id="statsClose" class="only-touch" aria-label="Fechar estatísticas">✕</button>
           <h3 id="statsTitle">ESTATÍSTICAS</h3>
           <div class="stats-tabs">
             <button type="button" class="stats-tab on" id="statsTabStats">ESTATÍSTICAS</button>
@@ -1146,6 +1161,7 @@
           <li><b>Habilidades Q/W/E/R:</b> toque rápido lança no alvo/direção atual; <b>segure e arraste</b> para mirar (a linha mostra direção e alcance) e solte para lançar. Arraste de volta ao botão ou até “cancelar” para desistir.</li>
           <li><b>👁 Sentinela:</b> só as suportes <b>Lyra</b> e <b>Seraphina</b> carregam sentinelas — com uma delas, toque no botão e depois no chão (arbusto/margem do rio). <b>🌀</b> é o recall para a base.</li>
           <li><b>Talentos:</b> toque num dos dois cartões grandes quando o painel abrir.</li>
+          <li><b>📊 Estatísticas:</b> toque no botão no topo para ver abates, dano, cura e os talentos de todos os heróis; toque nas abas para alternar e no <b>✕</b> para fechar.</li>
           <li>Na pausa (⏸) dá para <b>espelhar os controles</b> para canhotos e voltar a esta ajuda.</li>
         </ul>
         <button type="button" class="btn big" id="btnHelpClose">Entendi — jogar!</button>
@@ -1200,7 +1216,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.35</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.36</div>
       </div>
     </section>
 
@@ -1245,7 +1261,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.35</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.36</div>
       </div>
     </section>
 
@@ -2533,7 +2549,7 @@ var app = { name:"Campeão", heroIdx:0, heroFilter:"Todos", allies:[], enemies:[
    ============================================================ */
 var SUPABASE_URL = "https://erlhymsxhfmkndstijcq.supabase.co";
 var SUPABASE_ANON_KEY = "sb_publishable_JDFC2fbOQ9RbKWzR04WraA_p5Msaznk";
-var GAME_VERSION = "beta-0.1.35";
+var GAME_VERSION = "beta-0.1.36";
 
 /* ---------- ponteiros do jogo ----------
    Só o ponteiro do Aetherna aparece (CSS acima). Na partida o estado
@@ -12105,7 +12121,8 @@ function renderStats(){
   if(!G) return;
   var mm=Math.floor(G.time/60), ss=Math.floor(G.time%60);
   $("statsSub").textContent = "Azul "+G.kills.blue+" × "+G.kills.red+" Vermelho · "+
-    mm+":"+(ss<10?"0":"")+ss+" · clique ou tecla T alterna · solte TAB para fechar";
+    mm+":"+(ss<10?"0":"")+ss+(touchUI ? " · toque nas abas para alternar · ✕ para fechar"
+                                      : " · clique ou tecla T alterna · solte TAB para fechar");
   if(statsTab==="talents"){ renderTalentsTab(); return; }
   var html='<table class="stats-table"><thead><tr><th>Herói</th><th>Abates</th><th>Mortes</th>'+
     '<th>Assist.</th><th>Dano causado</th><th>Dano recebido</th><th>Cura dada</th></tr></thead><tbody>';
@@ -12151,9 +12168,14 @@ function setStatsOverlay(on){
   statsHeld = !!on;
   if(on) renderStats();
   $("statsOverlay").classList.toggle("on", !!on);
+  $("btnStats").setAttribute("aria-pressed", on ? "true" : "false");
 }
 $("statsTabStats").addEventListener("click",function(){ setStatsTab("stats"); });
 $("statsTabTalents").addEventListener("click",function(){ setStatsTab("talents"); });
+/* toque: 📊 alterna o mesmo placar do TAB; ✕ no cartão também fecha.
+   O jogo segue rodando com o placar aberto, como ao segurar TAB. */
+$("btnStats").addEventListener("click",function(){ if(G) setStatsOverlay(!statsHeld); });
+$("statsClose").addEventListener("click",function(){ setStatsOverlay(false); });
 function togglePause(force){
   if(!G || G.over || G.talentOpen) return;
   G.paused = typeof force==="boolean" ? force : !G.paused;
