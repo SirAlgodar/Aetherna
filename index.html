@@ -1106,7 +1106,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.17</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.18</div>
       </div>
     </section>
 
@@ -1151,7 +1151,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.17</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.18</div>
       </div>
     </section>
 
@@ -2411,7 +2411,7 @@ var app = { name:"Campeão", heroIdx:0, heroFilter:"Todos", allies:[], enemies:[
    ============================================================ */
 var SUPABASE_URL = "https://erlhymsxhfmkndstijcq.supabase.co";
 var SUPABASE_ANON_KEY = "sb_publishable_JDFC2fbOQ9RbKWzR04WraA_p5Msaznk";
-var GAME_VERSION = "beta-0.1.17";
+var GAME_VERSION = "beta-0.1.18";
 
 /* ---------- ponteiros do jogo ----------
    Só o ponteiro do Aetherna aparece (CSS acima). Na partida o estado
@@ -3543,12 +3543,12 @@ function preloadHeroArt(){
   });
 }
 
-/* ===== partículas da seleção (beta-0.1.17): brasas/faíscas subindo
+/* ===== partículas da seleção (beta-0.1.18): brasas/faíscas subindo
    atrás/ao redor da arte central, na cor do herói. Leve: rAF só com a
    tela de seleção visível, pausa fora dela/aba oculta, respeita
    prefers-reduced-motion e reduz contagem/DPR no mobile. Canvas com
    pointer-events:none — nunca bloqueia cliques. ===== */
-var SP = { raf:0, parts:[], colors:["#ffd75e","#00e5ff"], w:0, h:0,
+var SP = { raf:0, parts:[], colors:["#ffd75e","#00e5ff"], hero:"kaelen", w:0, h:0,
            running:false, last:0, burst:0, frames:0 };
 function spReduced(){ return window.matchMedia &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
@@ -3564,19 +3564,113 @@ function spResize(){
   return r.width>10 && r.height>10;
 }
 function spSpawn(anywhere){
-  var cx = SP.w/2, spread = SP.w*0.42;
-  /* concentração perto do centro/pedestal, algumas nas bordas */
-  var x = cx + (Math.random()+Math.random()-1)*spread;
-  return { x:x, y:anywhere?Math.random()*SP.h:SP.h+4,
-    vx:(Math.random()-.5)*8*SP.dpr, vy:-(14+Math.random()*30)*SP.dpr,
-    r:(0.8+Math.random()*2.1)*SP.dpr, life:0,
-    ttl:2.6+Math.random()*3.2, sway:Math.random()*6.28,
-    swayAmp:(4+Math.random()*10)*SP.dpr,
+  var d=SP.dpr||1, cx=SP.w/2, spread=SP.w*0.42;
+  var q={ x:cx+(Math.random()+Math.random()-1)*spread,
+    y:anywhere?Math.random()*SP.h:SP.h+8, vx:(Math.random()-.5)*8*d,
+    vy:-(14+Math.random()*30)*d, r:(0.8+Math.random()*2.1)*d,
+    life:0, ttl:2.6+Math.random()*3.2, sway:Math.random()*6.28,
+    swayAmp:(4+Math.random()*10)*d, rot:Math.random()*6.28,
+    vr:(Math.random()-.5)*2, seed:Math.random(),
     color:SP.colors[Math.random()<.72?0:1] };
+  switch(SP.hero){
+    case "nyxara": /* fumaça roxa lenta, volutas que crescem */
+      q.y=anywhere?SP.h*.45+Math.random()*SP.h*.55:SP.h+20*d;
+      q.vy=-(7+Math.random()*13)*d; q.r=(16+Math.random()*30)*d;
+      q.ttl=4.5+Math.random()*3.5; q.swayAmp=(16+Math.random()*24)*d;
+      q.color=["#8a2be2","#b366ff","#5b21b6"][Math.floor(Math.random()*3)]; break;
+    case "kaelen": /* brilho dourado, faíscas de luz */
+      q.vy=-(18+Math.random()*34)*d; q.r=(0.9+Math.random()*2.2)*d;
+      q.color=["#ffd75e","#fff3c4","#ffb52e"][Math.floor(Math.random()*3)]; break;
+    case "lyra": /* estrelas e notas suaves */
+      q.vy=-(10+Math.random()*18)*d; q.r=(2.4+Math.random()*3.4)*d;
+      q.ttl=3.4+Math.random()*3;
+      q.color=["#ffe9a8","#c9b8ff","#ffffff"][Math.floor(Math.random()*3)]; break;
+    case "riona": /* vento e folhas verdes em espiral */
+      q.angle=Math.random()*6.28; q.orbit=(30+Math.random()*SP.w*.34);
+      q.y=SP.h*.18+Math.random()*SP.h*.72; q.r=(2.6+Math.random()*3.6)*d;
+      q.ttl=3.6+Math.random()*3; q.vr=(Math.random()-.5)*5;
+      q.color=["#7ee787","#3fb950","#d8f7a0"][Math.floor(Math.random()*3)]; break;
+    case "seraphina": /* luz sagrada descendo */
+      q.y=anywhere?Math.random()*SP.h:-14*d;
+      q.vy=(16+Math.random()*30)*d; q.r=(1+Math.random()*2.4)*d;
+      q.color=["#ffe9a8","#ffd75e","#ffffff"][Math.floor(Math.random()*3)]; break;
+    case "sylas": /* faíscas metálicas rápidas */
+      q.vx=(Math.random()-.5)*90*d; q.vy=-(30+Math.random()*80)*d;
+      q.r=(0.7+Math.random()*1.3)*d; q.ttl=0.7+Math.random()*1.1;
+      q.color=["#e8edf2","#ffb52e","#9fb4c8"][Math.floor(Math.random()*3)]; break;
+    case "thrund": /* poeira e fragmentos de pedra */
+      q.y=anywhere?Math.random()*SP.h*.8:-10*d;
+      q.vy=(8+Math.random()*22)*d; q.r=(1.8+Math.random()*4.2)*d;
+      q.ttl=3.4+Math.random()*3;
+      q.color=["#b09a7a","#8b7355","#cbb894"][Math.floor(Math.random()*3)]; break;
+    case "vex": /* nanobots: pontos tech ciano piscando */
+      q.vy=-(6+Math.random()*16)*d; q.vx=(Math.random()-.5)*22*d;
+      q.r=(1.4+Math.random()*2.2)*d; q.ttl=2.2+Math.random()*2.6;
+      q.color=["#00e5ff","#7df9ff","#00b8d9"][Math.floor(Math.random()*3)]; break;
+  }
+  return q;
 }
 function spTarget(){
   var base = spMobile()?34:72;
+  if(SP.hero==="nyxara") base=Math.round(base*.55);
   return Math.round(base * Math.min(1.25, Math.max(.45,(SP.w*SP.h)/(520000*SP.dpr*SP.dpr))));
+}
+function spDraw(ctx,q,fade,dt){
+  var d=SP.dpr||1, tw=.72+.28*Math.sin(q.sway*2.7+q.seed*9);
+  ctx.fillStyle=q.color; ctx.strokeStyle=q.color;
+  switch(SP.hero){
+    case "nyxara": {
+      var grow=1+q.life*.16, rad=q.r*grow;
+      var g=ctx.createRadialGradient(q.x,q.y,0,q.x,q.y,rad);
+      g.addColorStop(0,q.color); g.addColorStop(1,"rgba(90,30,160,0)");
+      ctx.globalAlpha=.17*fade; ctx.fillStyle=g;
+      ctx.beginPath(); ctx.arc(q.x,q.y,rad,0,6.2832); ctx.fill(); break; }
+    case "kaelen": case "seraphina": {
+      ctx.globalAlpha=.75*fade*tw;
+      ctx.beginPath(); ctx.arc(q.x,q.y,q.r,0,6.2832); ctx.fill();
+      ctx.globalAlpha=.34*fade*tw; ctx.lineWidth=Math.max(1,d);
+      var L=q.r*(SP.hero==="seraphina"?7:5)*tw;
+      ctx.beginPath();
+      ctx.moveTo(q.x-L,q.y); ctx.lineTo(q.x+L,q.y);
+      ctx.moveTo(q.x,q.y-L); ctx.lineTo(q.x,q.y+L); ctx.stroke(); break; }
+    case "lyra":
+      ctx.globalAlpha=.8*fade*tw;
+      if(q.seed<.3){ ctx.font="bold "+Math.round(q.r*4.4)+"px serif";
+        ctx.fillText("♪",q.x,q.y); }
+      else { ctx.beginPath();
+        for(var k=0;k<8;k++){ var a=k*Math.PI/4+q.rot,
+          rr=k%2?q.r*.38:q.r*1.5;
+          var px=q.x+Math.cos(a)*rr, py=q.y+Math.sin(a)*rr;
+          k?ctx.lineTo(px,py):ctx.moveTo(px,py); }
+        ctx.closePath(); ctx.fill(); } break;
+    case "riona":
+      ctx.globalAlpha=.85*fade; ctx.save();
+      ctx.translate(q.x,q.y); ctx.rotate(q.rot);
+      ctx.beginPath(); ctx.ellipse(0,0,q.r*1.7,q.r*.72,0,0,6.2832); ctx.fill();
+      ctx.restore(); break;
+    case "sylas":
+      ctx.globalAlpha=.9*fade; ctx.lineWidth=Math.max(1,q.r);
+      ctx.beginPath(); ctx.moveTo(q.x,q.y);
+      ctx.lineTo(q.x-q.vx*.045,q.y-q.vy*.045); ctx.stroke(); break;
+    case "thrund":
+      ctx.globalAlpha=.72*fade; ctx.save();
+      ctx.translate(q.x,q.y); ctx.rotate(q.rot);
+      ctx.beginPath();
+      for(var j=0;j<5;j++){ var aa=j*1.256+q.seed*3,
+        rr=q.r*(j%2?.68:1);
+        var xx=Math.cos(aa)*rr, yy=Math.sin(aa)*rr;
+        j?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy); }
+      ctx.closePath(); ctx.fill(); ctx.restore(); break;
+    case "vex": {
+      var blink=(Math.sin(q.life*9+q.seed*40)>-.25)?1:.12;
+      ctx.globalAlpha=.9*fade*blink;
+      ctx.fillRect(q.x-q.r,q.y-q.r,q.r*2,q.r*2);
+      ctx.globalAlpha=.25*fade*blink;
+      ctx.strokeRect(q.x-q.r*2.2,q.y-q.r*2.2,q.r*4.4,q.r*4.4); break; }
+    default:
+      ctx.globalAlpha=.62*fade*tw;
+      ctx.beginPath(); ctx.arc(q.x,q.y,q.r,0,6.2832); ctx.fill();
+  }
 }
 function spFrame(ts){
   SP.raf = 0;
@@ -3586,28 +3680,32 @@ function spFrame(ts){
   }
   if((SP.frames++%20===0 || !SP.w) && !spResize()){ SP.raf=requestAnimationFrame(spFrame); return; }
   var dt = Math.min(.05, SP.last ? (ts-SP.last)/1000 : .016); SP.last = ts;
-  var target = spTarget() + (SP.burst>0 ? Math.round(SP.burst*26) : 0);
+  var target = spTarget() + (SP.burst>0 ? Math.round(SP.burst*20) : 0);
   if(SP.burst>0) SP.burst = Math.max(0, SP.burst - dt*1.4);
   while(SP.parts.length < target) SP.parts.push(spSpawn(SP.parts.length<target*.7));
   var cv = $("selectParticles"), ctx = cv.getContext("2d");
   ctx.clearRect(0,0,SP.w,SP.h);
-  ctx.globalCompositeOperation = "lighter";
+  ctx.globalCompositeOperation =
+    (SP.hero==="nyxara"||SP.hero==="thrund"||SP.hero==="riona") ? "source-over" : "lighter";
   for(var i=SP.parts.length-1;i>=0;i--){
     var q = SP.parts[i]; q.life += dt;
-    q.sway += dt*1.6;
-    q.x += (q.vx + Math.sin(q.sway)*q.swayAmp*.35)*dt;
-    q.y += q.vy*dt;
+    q.sway += dt*(SP.hero==="nyxara"?.7:1.6); q.rot += q.vr*dt;
+    if(SP.hero==="riona"){
+      q.angle += dt*(0.55+q.seed*.7);
+      q.x = SP.w/2 + Math.cos(q.angle)*q.orbit;
+      q.y += Math.sin(q.angle*1.7)*14*(SP.dpr||1)*dt - 5*(SP.dpr||1)*dt;
+    } else {
+      q.x += (q.vx + Math.sin(q.sway)*q.swayAmp*.35)*dt;
+      q.y += q.vy*dt;
+      if(SP.hero==="sylas") q.vy += 130*(SP.dpr||1)*dt;
+      if(SP.hero==="vex" && Math.random()<dt*2) q.vx=(Math.random()-.5)*30*(SP.dpr||1);
+    }
     var fade = Math.min(1,q.life/.5) * Math.min(1,Math.max(0,(q.ttl-q.life)/1.1));
-    if(q.life>=q.ttl || q.y < -6){
+    if(q.life>=q.ttl || q.y < -50 || q.y > SP.h+60){
       if(SP.parts.length > target){ SP.parts.splice(i,1); continue; }
       SP.parts[i] = spSpawn(false); continue;
     }
-    var tw = .72 + .28*Math.sin(q.sway*2.7);
-    ctx.globalAlpha = .62*fade*tw;
-    ctx.fillStyle = q.color;
-    ctx.beginPath(); ctx.arc(q.x,q.y,q.r,0,6.2832); ctx.fill();
-    ctx.globalAlpha = .16*fade*tw;
-    ctx.beginPath(); ctx.arc(q.x,q.y,q.r*2.7,0,6.2832); ctx.fill();
+    spDraw(ctx,q,fade,dt);
   }
   ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
   SP.raf = requestAnimationFrame(spFrame);
@@ -3625,7 +3723,7 @@ function selectParticlesSync(on){
 }
 function selectParticlesSetHero(h, picked){
   SP.colors = [h.accent||"#ffd75e", h.proj||"#00e5ff"];
-  SP.parts.forEach(function(q,i){ q.color = SP.colors[i%3===2?1:0]; });
+  if(SP.hero!==h.id){ SP.hero=h.id; SP.parts=[]; } /* efeito próprio de cada herói */
   if(picked) SP.burst = 1; /* rajada curta ao trocar de campeão */
   if($("screenSelect").classList.contains("on")) selectParticlesSync(true);
 }
