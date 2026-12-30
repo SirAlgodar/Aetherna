@@ -1,0 +1,9 @@
+# O que entra no pacote do jogo (skill empacotar-itch e "Download ZIP" do GitHub).
+# Tudo na raiz fica fora por padrão; só o que o jogo carrega é liberado.
+/* export-ignore
+/index.html -export-ignore
+/assets -export-ignore
+# já embutido no index.html como data URI; aqui fica só o original
+/assets/polish export-ignore
+
+*.sh text eol=lf
