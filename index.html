@@ -1166,7 +1166,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.29</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.30</div>
       </div>
     </section>
 
@@ -1211,7 +1211,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.29</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.30</div>
       </div>
     </section>
 
@@ -2471,7 +2471,7 @@ var app = { name:"Campeão", heroIdx:0, heroFilter:"Todos", allies:[], enemies:[
    ============================================================ */
 var SUPABASE_URL = "https://erlhymsxhfmkndstijcq.supabase.co";
 var SUPABASE_ANON_KEY = "sb_publishable_JDFC2fbOQ9RbKWzR04WraA_p5Msaznk";
-var GAME_VERSION = "beta-0.1.29";
+var GAME_VERSION = "beta-0.1.30";
 
 /* ---------- ponteiros do jogo ----------
    Só o ponteiro do Aetherna aparece (CSS acima). Na partida o estado
@@ -11550,29 +11550,59 @@ function attachAbilityButton(btn,key){
 
 /* --- tela cheia + paisagem (precisa de gesto do usuário) --- */
 function enterFullscreenLandscape(){
-  var stage=$("stage");
+  /* beta-0.1.30: fullscreen no documentElement (equivalente ao F11),
+     não só no #stage — é o que esconde as barras do navegador mobile. */
+  var root=document.documentElement, stage=$("stage");
   var lock=function(){
     try{
       if(screen.orientation && screen.orientation.lock)
         screen.orientation.lock("landscape").catch(function(){});
     }catch(err){}
   };
+  var tryReq=function(el){
+    var req=el && (el.requestFullscreen||el.webkitRequestFullscreen);
+    if(!req) return null;
+    try{
+      var p=req.call(el,{navigationUI:"hide"});
+      return (p && p.then) ? p : Promise.resolve();
+    }catch(err){ return null; }
+  };
   try{
     if(document.fullscreenElement){ lock(); return; }
-    var req=stage.requestFullscreen||stage.webkitRequestFullscreen;
-    if(req){
-      var p=req.call(stage,{navigationUI:"hide"});
-      if(p && p.then) p.then(lock).catch(function(){ lock(); });
-      else lock();
-    } else lock();
+    var p=tryReq(root);
+    if(p) p.then(lock).catch(function(){
+      /* alguns navegadores recusam no root dentro de iframe: tenta o palco */
+      var p2=tryReq(stage);
+      if(p2) p2.then(lock).catch(lock); else lock();
+    });
+    else lock();
   }catch(err){ lock(); }
 }
-/* beta-0.1.29: mobile entra em tela cheia no gesto de Entrar/Jogar.
+/* Mobile entra em tela cheia já no primeiro toque em qualquer lugar
+   (beta-0.1.30), sem esperar Entrar/Jogar. Toque em campo de texto não
+   dispara nem consome a tentativa: adia até o submit ou um toque fora,
+   para não fechar o teclado no meio da digitação do login. Se a pessoa
+   sair da tela cheia, os botões de Entrar/Jogar tentam de novo.
    iOS Safari não expõe fullscreen de elemento: fallback gracioso é
    seguir sem erro (o aviso de girar continua orientando paisagem). */
 function maybeMobileFullscreen(){
   if(touchUI || coarsePointer) enterFullscreenLandscape();
 }
+var firstTouchFullscreenDone=false;
+function firstTouchFullscreen(e){
+  if(firstTouchFullscreenDone) return;
+  if(e.type==="pointerdown" && e.pointerType==="mouse") return;
+  if(!touchUI && !coarsePointer && e.type!=="touchstart") return;
+  var t=e.target, tag=(t && t.tagName)||"";
+  if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||(t && t.isContentEditable)) return;
+  /* botões de alternar tela cheia têm o próprio clique: não antecipar,
+     senão o clique seguinte desligaria o que o toque ligou */
+  if(t && (t.id==="btnFullscreen"||t.id==="btnPauseFullscreen"||t.id==="btnRotateFullscreen")) return;
+  firstTouchFullscreenDone=true;
+  enterFullscreenLandscape();
+}
+document.addEventListener("pointerdown",firstTouchFullscreen,true);
+document.addEventListener("touchstart",firstTouchFullscreen,{capture:true,passive:true});
 function toggleFullscreen(){
   if(document.fullscreenElement){
     if(document.exitFullscreen) document.exitFullscreen().catch(function(){});
