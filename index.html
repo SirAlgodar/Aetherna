@@ -1026,7 +1026,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.10</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.11</div>
       </div>
     </section>
 
@@ -1071,7 +1071,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.10</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.11</div>
       </div>
     </section>
 
@@ -1522,7 +1522,7 @@ function setMasterVolume(v){
   if(b) b.textContent = soundOn ? "🔊 Som ligado" : "🔇 Som desligado";
 }
 
-/* ===== locução Fish Audio (beta-0.1.10): voz do locutor estilo MOBA.
+/* ===== locução Fish Audio (beta-0.1.11): voz do locutor estilo MOBA.
    Fila anti-sobreposição: uma fala por vez, próximas aguardam.
    Respeita mudo/volume geral (soundOn/masterVolume). ===== */
 var vozFila=[], vozAtual=null, vozCache={};
@@ -2247,7 +2247,7 @@ var app = { name:"Campeão", heroIdx:0, heroFilter:"Todos", allies:[], enemies:[
    ============================================================ */
 var SUPABASE_URL = "https://erlhymsxhfmkndstijcq.supabase.co";
 var SUPABASE_ANON_KEY = "sb_publishable_JDFC2fbOQ9RbKWzR04WraA_p5Msaznk";
-var GAME_VERSION = "beta-0.1.10";
+var GAME_VERSION = "beta-0.1.11";
 
 /* ---------- ponteiros do jogo ----------
    Só o ponteiro do Aetherna aparece (CSS acima). Na partida o estado
@@ -4903,7 +4903,7 @@ function gainXP(hero, amount){
         vy:-rand(95,175),life:rand(.45,.8),maxLife:.8,
         color:lb%3?"#ffd75e":"#fff6d8",size:rand(2.4,4),shape:"star",grav:-30,drag:1.2,
         spin:rand(-5,5),rot:rand(0,6.28)});
-    if(hero.isPlayer){ sfx("level"); if(hero.level===10) voz("ultimate"); if(TALENT_LEVELS.indexOf(hero.level)>=0) queueTalent(hero.level); }
+    if(hero.isPlayer){ sfx("level"); if(hero.level===10) voz("ultimate"); else if(TALENT_LEVELS.indexOf(hero.level)>=0) voz("talento"); if(TALENT_LEVELS.indexOf(hero.level)>=0) queueTalent(hero.level); }
     else if(TALENT_LEVELS.indexOf(hero.level)>=0 && hero.level>1 && TALENT_DATA[hero.def.id])
       applyTalent(hero,hero.level,Math.random()<0.5?0:1,true); /* bots jogáveis escolhem talentos */
   }
