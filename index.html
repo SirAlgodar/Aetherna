@@ -952,7 +952,7 @@
   .hero-art[data-hero="lyra"]{animation:heroArtIn .35s cubic-bezier(.34,1.4,.64,1)}
   .hero-art[data-hero="riona"]{animation:heroArtIn .35s cubic-bezier(.34,1.4,.64,1)}
   .hero-art[data-hero="seraphina"]{animation:heroArtIn .35s cubic-bezier(.34,1.4,.64,1)}
-  /* Todos (beta-0.1.26): idle real em frames (assets/herois-idle/{id}),
+  /* Todos (beta-0.1.27): idle real em frames (assets/herois-idle/{id}),
      sem idle CSS por cima — base fixa, movimento vem dos frames. */
   .hero-art[data-hero="sylas"]{animation:heroArtIn .35s cubic-bezier(.34,1.4,.64,1)}
   .hero-art[data-hero="thrund"]{animation:heroArtIn .35s cubic-bezier(.34,1.4,.64,1)}
@@ -1166,7 +1166,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.26</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.27</div>
       </div>
     </section>
 
@@ -1211,7 +1211,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.26</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.27</div>
       </div>
     </section>
 
@@ -2471,7 +2471,7 @@ var app = { name:"Campeão", heroIdx:0, heroFilter:"Todos", allies:[], enemies:[
    ============================================================ */
 var SUPABASE_URL = "https://erlhymsxhfmkndstijcq.supabase.co";
 var SUPABASE_ANON_KEY = "sb_publishable_JDFC2fbOQ9RbKWzR04WraA_p5Msaznk";
-var GAME_VERSION = "beta-0.1.26";
+var GAME_VERSION = "beta-0.1.27";
 
 /* ---------- ponteiros do jogo ----------
    Só o ponteiro do Aetherna aparece (CSS acima). Na partida o estado
@@ -3603,7 +3603,7 @@ function preloadHeroArt(){
   });
 }
 
-/* Idle real em frames na seleção (beta-0.1.26): Sylas usa os 8 frames
+/* Idle real em frames na seleção (beta-0.1.27): Sylas usa os 8 frames
    montados do pacote em camadas (respiração + correntes + tecido),
    140ms/frame em loop, base alinhada y=590 e escala 1.02 como os
    demais. Demais heróis mantêm arte estática + idle CSS por enquanto;
