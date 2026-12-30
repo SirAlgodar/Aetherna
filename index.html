@@ -901,44 +901,41 @@
       heroBreath 3.6s ease-in-out .35s infinite alternate}
   @keyframes heroArtIn{0%{opacity:0;transform:translateY(16px) scale(.97)}
     100%{opacity:1;transform:none}}
-  /* idle próprio na seleção (beta-0.1.21): só translate/rotate e escala
-     uniforme a partir dos pés — perceptível, sem distorcer a arte */
-  @keyframes heroBreath{0%{transform:translateY(0) scale(1)}
-    100%{transform:translateY(-6px) scale(1.012)}}
-  @keyframes heroIdleKaelen{0%{transform:translateY(0) scale(1);
+  /* idle próprio na seleção (beta-0.1.22): base FIXA — artes normalizadas
+     com pés em y=590/600 e altura ~520px; idle desloca no máximo ±2px na
+     vertical (simétrico), giro leve com origem nos pés. Vida vem do fx. */
+  @keyframes heroBreath{0%{transform:translateY(1px) scale(1)}
+    100%{transform:translateY(-1px) scale(1.006)}}
+  @keyframes heroIdleKaelen{0%{transform:translateY(1px) scale(1);
       filter:drop-shadow(0 14px 22px rgba(0,0,0,.65)) drop-shadow(0 0 18px rgba(255,215,94,.18))}
-    55%{transform:translateY(-3px) scale(1.008);
+    55%{transform:translateY(0) scale(1.004);
       filter:drop-shadow(0 14px 22px rgba(0,0,0,.65)) drop-shadow(0 0 38px rgba(255,215,94,.48))}
-    100%{transform:translateY(-5px) scale(1.012);
+    100%{transform:translateY(-1px) scale(1.006);
       filter:drop-shadow(0 14px 22px rgba(0,0,0,.65)) drop-shadow(0 0 26px rgba(255,215,94,.30))}}
-  @keyframes heroIdleNyxara{0%{transform:translate(-7px,3px) rotate(-.55deg) scale(.995)}
-    45%{transform:translate(1px,-2px) rotate(.1deg) scale(1.004)}
-    100%{transform:translate(8px,2px) rotate(.6deg) scale(.998)}}
-  @keyframes heroIdleLyra{0%{transform:translateY(2px) rotate(-.25deg) scale(1)}
-    50%{transform:translateY(-11px) rotate(.25deg) scale(1.012)}
-    100%{transform:translateY(-15px) rotate(-.15deg) scale(1.016)}}
-  @keyframes heroIdleRiona{0%{transform:translate(-9px,0) rotate(-.8deg) scale(1)}
-    38%{transform:translate(2px,-7px) rotate(.25deg) scale(1.01)}
-    72%{transform:translate(10px,-3px) rotate(.85deg) scale(1.006)}
-    100%{transform:translate(5px,-9px) rotate(.35deg) scale(1.013)}}
-  @keyframes heroIdleSeraphina{0%{transform:translateY(1px) scale(1);
+  @keyframes heroIdleNyxara{0%{transform:translate(-4px,1px) rotate(-.3deg) scale(1)}
+    45%{transform:translate(0,-1px) rotate(0) scale(1.003)}
+    100%{transform:translate(4px,1px) rotate(.3deg) scale(1)}}
+  @keyframes heroIdleLyra{0%{transform:translateY(2px) rotate(-.2deg) scale(1)}
+    50%{transform:translateY(-2px) rotate(.2deg) scale(1.005)}
+    100%{transform:translateY(-2px) rotate(-.1deg) scale(1.006)}}
+  @keyframes heroIdleRiona{0%{transform:translate(-5px,1px) rotate(-.4deg) scale(1)}
+    38%{transform:translate(0,-2px) rotate(.1deg) scale(1.005)}
+    72%{transform:translate(5px,0) rotate(.4deg) scale(1.003)}
+    100%{transform:translate(2px,-2px) rotate(.2deg) scale(1.006)}}
+  @keyframes heroIdleSeraphina{0%{transform:translateY(2px) scale(1);
       filter:drop-shadow(0 14px 22px rgba(0,0,0,.65)) drop-shadow(0 0 22px rgba(255,233,168,.24))}
-    100%{transform:translateY(-13px) scale(1.014);
-      filter:drop-shadow(0 18px 24px rgba(0,0,0,.55)) drop-shadow(0 0 42px rgba(255,233,168,.5))}}
-  @keyframes heroIdleSylas{0%{transform:translate(0,0) rotate(-.35deg) scale(1)}
-    28%{transform:translate(2px,-3px) rotate(.3deg) scale(1.008)}
-    34%{transform:translate(1px,-3px) rotate(.18deg) scale(1.007)}
-    62%{transform:translate(-2px,-5px) rotate(-.45deg) scale(1.011)}
-    68%{transform:translate(-1px,-5px) rotate(-.3deg) scale(1.01)}
-    100%{transform:translate(0,-6px) rotate(0) scale(1.013)}}
+    100%{transform:translateY(-2px) scale(1.006);
+      filter:drop-shadow(0 16px 24px rgba(0,0,0,.58)) drop-shadow(0 0 42px rgba(255,233,168,.5))}}
+  @keyframes heroIdleSylas{0%{transform:translate(0,1px) rotate(-.25deg) scale(1)}
+    28%{transform:translate(1px,-1px) rotate(.2deg) scale(1.004)}
+    62%{transform:translate(-1px,-1px) rotate(-.3deg) scale(1.005)}
+    100%{transform:translate(0,-1px) rotate(0) scale(1.006)}}
   @keyframes heroBreathHeavy{0%{transform:translate(0,1px) scale(1)}
-    44%{transform:translate(.8px,-1px) scale(1.005)}
-    50%{transform:translate(-.8px,-1px) scale(1.006)}
-    56%{transform:translate(.8px,-3px) scale(1.008)}
-    100%{transform:translate(0,-4px) scale(1.01)}}
-  @keyframes heroBob{0%{transform:translateY(2px) rotate(-.7deg) scale(1)}
-    45%{transform:translateY(-10px) rotate(.7deg) scale(1.016)}
-    100%{transform:translateY(-13px) rotate(-.3deg) scale(1.02)}}
+    50%{transform:translate(.5px,0) scale(1.004)}
+    100%{transform:translate(0,-1px) scale(1.006)}}
+  @keyframes heroBob{0%{transform:translateY(2px) rotate(-.35deg) scale(1)}
+    45%{transform:translateY(-2px) rotate(.35deg) scale(1.006)}
+    100%{transform:translateY(-2px) rotate(-.15deg) scale(1.008)}}
   .hero-art[data-hero="kaelen"]{animation:heroArtIn .35s cubic-bezier(.34,1.4,.64,1),
     heroIdleKaelen 3.4s ease-in-out .35s infinite alternate}
   .hero-art[data-hero="nyxara"]{animation:heroArtIn .35s cubic-bezier(.34,1.4,.64,1),
@@ -1164,7 +1161,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.21</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.22</div>
       </div>
     </section>
 
@@ -1209,7 +1206,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.21</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.22</div>
       </div>
     </section>
 
@@ -2469,7 +2466,7 @@ var app = { name:"Campeão", heroIdx:0, heroFilter:"Todos", allies:[], enemies:[
    ============================================================ */
 var SUPABASE_URL = "https://erlhymsxhfmkndstijcq.supabase.co";
 var SUPABASE_ANON_KEY = "sb_publishable_JDFC2fbOQ9RbKWzR04WraA_p5Msaznk";
-var GAME_VERSION = "beta-0.1.21";
+var GAME_VERSION = "beta-0.1.22";
 
 /* ---------- ponteiros do jogo ----------
    Só o ponteiro do Aetherna aparece (CSS acima). Na partida o estado
@@ -3601,7 +3598,7 @@ function preloadHeroArt(){
   });
 }
 
-/* ===== partículas da seleção (beta-0.1.21): brasas/faíscas subindo
+/* ===== partículas da seleção (beta-0.1.22): brasas/faíscas subindo
    atrás/ao redor da arte central, na cor do herói. Leve: rAF só com a
    tela de seleção visível, pausa fora dela/aba oculta, respeita
    prefers-reduced-motion e reduz contagem/DPR no mobile. Canvas com
@@ -3733,7 +3730,7 @@ function spDraw(ctx,q,fade,dt){
   }
 }
 
-/* primeiro plano (beta-0.1.21): vida própria de cada herói sobre a arte —
+/* primeiro plano (beta-0.1.22): vida própria de cada herói sobre a arte —
    pedras do Thrund, fumaça da Nyxara/Riona, correntes do Sylas, halo,
    estrelas orbitando, engrenagens da Vex. Poucos elementos, sem clique. */
 function spFxSpawn(){
