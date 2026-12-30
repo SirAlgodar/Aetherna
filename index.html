@@ -1166,7 +1166,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.32</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.33</div>
       </div>
     </section>
 
@@ -1211,7 +1211,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.32</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.33</div>
       </div>
     </section>
 
@@ -2050,6 +2050,33 @@ function loadAction(id){
 }
 function actionReady(id){ var e = actionCache[id]; return !!(e && e.ready); }
 function preloadAction(ids){ ids.forEach(function(id){ loadAction(id); }); }
+/* morte em frames reais (referência Kaelen, beta-0.1.33): 6 frames x 8 direções,
+   célula 128, base y=127 — mesmo padrão walk/action. Quem não tem folha
+   mantém a queda procedural. */
+var DEATH_IDS = { kaelen:1 };
+var DEATH_DUR = 1.35;
+var deathCache = {};
+function loadDeath(id){
+  if(!DEATH_IDS[id]) return null;
+  var e = deathCache[id];
+  if(e) return e;
+  e = deathCache[id] = { img:new Image(), ready:false, failed:false };
+  e.img.onload = function(){ e.ready = true; };
+  e.img.onerror = function(){ e.failed = true; };
+  e.img.src = "assets/sprites/" + id + "_death.webp";
+  return e;
+}
+function deathReady(id){ var e = deathCache[id]; return !!(e && e.ready); }
+function preloadDeath(ids){ ids.forEach(function(id){ loadDeath(id); }); }
+function drawDeathFrame(c, id, dir, col, size, alpha){
+  var e = deathCache[id];
+  if(!e || !e.ready) return false;
+  var s = size*WALK_SCALE, dx = -s/2, dy = -s*124/128;
+  c.save(); c.globalAlpha = alpha;
+  c.drawImage(e.img, col*WALK_CELL, dir*WALK_CELL, WALK_CELL, WALK_CELL, dx, dy, s, s);
+  c.restore();
+  return true;
+}
 var actionTintCanvas = null;
 function drawActionFrame(c, id, dir, col, size, alpha, color){
   var e = actionCache[id];
@@ -2471,7 +2498,7 @@ var app = { name:"Campeão", heroIdx:0, heroFilter:"Todos", allies:[], enemies:[
    ============================================================ */
 var SUPABASE_URL = "https://erlhymsxhfmkndstijcq.supabase.co";
 var SUPABASE_ANON_KEY = "sb_publishable_JDFC2fbOQ9RbKWzR04WraA_p5Msaznk";
-var GAME_VERSION = "beta-0.1.32";
+var GAME_VERSION = "beta-0.1.33";
 
 /* ---------- ponteiros do jogo ----------
    Só o ponteiro do Aetherna aparece (CSS acima). Na partida o estado
@@ -3585,6 +3612,7 @@ function pickTeams(force){
   preloadSprites(matchIds);
   preloadWalk(matchIds); /* só os 8 jogáveis presentes têm folha; resto ignora */
   preloadAction(matchIds);
+  preloadDeath(matchIds);
 }
 var HERO_FILTERS = ["Todos","Tanque","Lutador","Assassino","Mago","Atirador","Suporte"];
 /* Artes centrais da seleção: arquivos LOCAIS do pacote (assets/herois),
@@ -4411,7 +4439,7 @@ function makeHero(def, team, x, y, isPlayer){
   var u = baseUnit("hero", def, team, x, y);
   u.r=11; u.maxHp=def.hp; u.hp=def.hp; u.dmg=def.dmg;
   u.speed=def.speed*DIST_SCALE*MOVE_SCALE;
-  /* ataque básico à distância -30% (beta-0.1.32): vale para o jogador
+  /* ataque básico à distância -30% (beta-0.1.33): vale para o jogador
      e para os bots, pois todos nascem aqui; corpo a corpo intacto */
   u.range = def.ranged ? (def.range*DIST_SCALE-u.r)*0.7
                        : 24+(def.range-102)*0.55; /* corpo a corpo: vão curto, adjacente */
@@ -7489,7 +7517,7 @@ function updateBot(u,dt){
   }
   moveToward(u,dest,dt,0.96);
 }
-/* corredor da rota dos minions (beta-0.1.32): eles lutam dentro da
+/* corredor da rota dos minions (beta-0.1.33): eles lutam dentro da
    lane e NÃO saem dela perseguindo herói — alvo fora do corredor só
    apanha se já estiver no alcance do ataque (sem deslocamento);
    minion empurrado para fora volta para a rota antes de lutar */
@@ -10285,7 +10313,8 @@ function drawHero(u){
   if(X < -85 || X > VIEW_W+85 || Y < -140 || Y > VIEW_H+115) return;
   var fcol = u.team === "blue" ? "#00E5FF" : "#FF4136";
   var dead = !u.alive;
-  var deathP = dead ? clamp((G.time - u.deathAt) / 0.95, 0, 1) : 0;
+  var deathSheet = dead && deathReady(d.id);
+  var deathP = dead ? clamp((G.time - u.deathAt) / (deathSheet?DEATH_DUR:0.95), 0, 1) : 0;
   if(dead && deathP >= 1) return;
   var recalling = !dead && u.isPlayer && G && G.recalling > 0;
   var spawning = !dead && G && (G.time - u.spawnAt) < 1.0;
@@ -10309,9 +10338,11 @@ function drawHero(u){
   var hurtK=(!dead&&u.hurtAnim>0)?clamp(u.hurtAnim/0.22,0,1):0;
   if(spawning) alpha=clamp((G.time-u.spawnAt)/0.55,0,1);
   if(dead){
-    var e=1-Math.pow(1-deathP,2);
-    wholeRot+=u.deathFall*e*1.42;
-    alpha=1-deathP*0.88;
+    if(!deathSheet){
+      var e=1-Math.pow(1-deathP,2);
+      wholeRot+=u.deathFall*e*1.42;
+      alpha=1-deathP*0.88;
+    } else alpha = deathP>0.85 ? 1-(deathP-0.85)/0.15*0.6 : 1;
     pose=blankPose();
   }
 
@@ -10403,9 +10434,10 @@ function drawHero(u){
   ctx.scale(1+squash,1-squash); /* squash ancorado nos pés */
   ctx.imageSmoothingEnabled=true;
   ctx.imageSmoothingQuality="high";
-  var drewWalk=false, drewAction=false;
+  var drewWalk=false, drewAction=false, drewDeath=false;
+  if(deathSheet) drewDeath=drawDeathFrame(ctx,d.id,u.dirIdx,Math.min(5,Math.floor(deathP*6)),size,alpha);
   if(act) drewAction=drawActionFrame(ctx,d.id,act.dir,act.col,size,alpha,null);
-  if(!drewAction){
+  if(!drewAction&&!drewDeath){
     if(wb>0&&walkReady(d.id)){
       if(wb<1) drawSlicedSprite(ctx,d.id,u.dirIdx,size,pose,alpha*(1-wb),null);
       drewWalk=drawWalkFrame(ctx,d.id,u.dirIdx,wframe,size,alpha*wb,null);
@@ -10427,7 +10459,7 @@ function drawHero(u){
     ctx.beginPath(); ctx.moveTo(-6,-44); ctx.lineTo(-2,-29); ctx.lineTo(-7,-15); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(7,-48); ctx.lineTo(3,-33); ctx.lineTo(8,-20); ctx.stroke();
   }
-  if(dead) drawSlicedSprite(ctx,d.id,u.dirIdx,size,pose,alpha*deathP*0.55,"#05060f");
+  if(dead&&!drewDeath) drawSlicedSprite(ctx,d.id,u.dirIdx,size,pose,alpha*deathP*0.55,"#05060f");
   ctx.restore();
   ctx.imageSmoothingEnabled=false;
 
@@ -11160,7 +11192,7 @@ function render(now){
     });
     G.heroes.forEach(function(h){
       if(h.team==="blue" || canSeeUnit("blue",h) ||
-         (!h.alive && G.time-h.deathAt<0.95 && pointVisibleTo("blue",h.x,h.y)))
+         (!h.alive && G.time-h.deathAt<DEATH_DUR && pointVisibleTo("blue",h.x,h.y)))
         drawables.push({y:h.y,fn:function(){drawHero(h);}});
     });
   }
