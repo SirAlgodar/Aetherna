@@ -5,7 +5,7 @@ MOBA pixel art para navegador, em beta fechado no itch.io. Este arquivo orienta 
 ## Estrutura
 
 - `index.html`: o jogo inteiro (HTML, CSS e JS), sem build e sem dependências.
-- `assets/sprites`, `assets/cursores`, `assets/voz`: imagens e locução carregadas em tempo de execução.
+- `assets/sprites`, `assets/cursores`, `assets/voz`, `assets/musica`: imagens e locução carregadas em tempo de execução.
 - `assets/polish`: originais dos atlas, que já estão embutidos no `index.html` como data URI. O jogo não lê esta pasta.
 - `docs/*.sql`: schemas do Supabase (contas, partidas e relatos de bug).
 - `.claude/skills`: skills do projeto.

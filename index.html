@@ -1026,7 +1026,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.12</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.13</div>
       </div>
     </section>
 
@@ -1071,7 +1071,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.12</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.13</div>
       </div>
     </section>
 
@@ -1494,6 +1494,7 @@ function resumeAudio(){
   }catch(e){}
 }
 function unlockAudio(){
+  musicaLiberar();
   try{
     if(!audioCtx && !createAudioCtx()) return;
     resumeAudio();
@@ -1526,6 +1527,7 @@ function ensureAudio(){
 function setMasterVolume(v){
   masterVolume = clamp(v,0,1);
   if(typeof vozAtual!=="undefined" && vozAtual) vozAtual.volume = soundOn ? Math.min(1,masterVolume) : 0;
+  if(typeof musicaVolumeAtualizar==="function") musicaVolumeAtualizar();
   if(masterGain) masterGain.gain.value = soundOn ? masterVolume : 0;
   var r = document.getElementById("volRange");
   if(r && Math.abs(r.value/100 - masterVolume) > 0.001) r.value = Math.round(masterVolume*100);
@@ -1555,6 +1557,50 @@ function vozProxima(){
     a.onended=fim; a.onerror=fim;
     var pr=a.play(); if(pr&&pr.catch) pr.catch(fim);
   }catch(e){ vozAtual=null; }
+}
+
+/* ===== música de fundo (beta-0.1.13): menu fora da partida, partida
+   durante o jogo. Loop, volume baixo (0.25 do master), troca com fade,
+   só começa após gesto do usuário e nunca sobrepõe duas trilhas. ===== */
+var MUSICA_VOL = 0.25;
+var musicaAtual=null, musicaNome=null, musicaDesejada="menu";
+var musicaLiberada=false, musicaFadeTimer=null;
+function musicaAlvo(){ return soundOn ? MUSICA_VOL*masterVolume : 0; }
+function musicaLiberar(){
+  if(musicaLiberada) return;
+  musicaLiberada=true;
+  musicaTocar(musicaDesejada);
+}
+function musicaVolumeAtualizar(){
+  /* durante o fade o alvo é recalculado a cada passo; fora dele, aplica já */
+  if(musicaAtual && !musicaFadeTimer) musicaAtual.volume=musicaAlvo();
+}
+function musicaTocar(nome){
+  musicaDesejada=nome;
+  if(!musicaLiberada) return; /* autoplay: espera o primeiro gesto */
+  if(musicaNome===nome && musicaAtual && !musicaAtual.paused){
+    musicaVolumeAtualizar(); return;
+  }
+  var antiga=musicaAtual, nova;
+  try{
+    nova=new Audio("assets/musica/"+nome+".mp3");
+    nova.loop=true; nova.preload="auto"; nova.volume=0;
+  }catch(e){ return; }
+  musicaAtual=nova; musicaNome=nome;
+  var pr=nova.play(); if(pr&&pr.catch) pr.catch(function(){});
+  if(musicaFadeTimer) clearInterval(musicaFadeTimer);
+  var passo=0, passos=24; /* ~1,2s de fade */
+  musicaFadeTimer=setInterval(function(){
+    passo++;
+    var k=Math.min(1,passo/passos);
+    nova.volume=musicaAlvo()*k;
+    if(antiga) antiga.volume=Math.max(0,antiga.volume*(1-k));
+    if(k>=1){
+      clearInterval(musicaFadeTimer); musicaFadeTimer=null;
+      nova.volume=musicaAlvo();
+      if(antiga){ antiga.pause(); antiga.src=""; }
+    }
+  },50);
 }
 function toneAt(freq,dur,type,vol,slideTo,delay,pan){
   var t0 = audioCtx.currentTime + (delay||0);
@@ -2280,7 +2326,7 @@ var app = { name:"Campeão", heroIdx:0, heroFilter:"Todos", allies:[], enemies:[
    ============================================================ */
 var SUPABASE_URL = "https://erlhymsxhfmkndstijcq.supabase.co";
 var SUPABASE_ANON_KEY = "sb_publishable_JDFC2fbOQ9RbKWzR04WraA_p5Msaznk";
-var GAME_VERSION = "beta-0.1.12";
+var GAME_VERSION = "beta-0.1.13";
 
 /* ---------- ponteiros do jogo ----------
    Só o ponteiro do Aetherna aparece (CSS acima). Na partida o estado
@@ -4074,6 +4120,7 @@ function startMatch(){
     feed("🌫 <b>Névoa de guerra</b>: use <b>arbustos</b> para emboscar — "+wardHint);
   }
   queueTalent(1);
+  musicaTocar("partida");
   voz("bemvindo");
   if(touchUI && !helpShown){ helpShown=true; $("controlsHelp").classList.add("on"); }
 }
@@ -5156,7 +5203,7 @@ function endMatch(winner){
   G.over=true; G.winner=winner;
   var won = winner==="blue";
   banner(won?"🏆 VITÓRIA!":"💀 DERROTA", won?"O Cristal do Núcleo vermelho se partiu!":"Seu Cristal do Núcleo caiu…",5);
-  sfx(won?"win":"lose"); voz(won?"vitoria":"derrota");
+  sfx(won?"win":"lose"); voz(won?"vitoria":"derrota"); musicaTocar("menu");
   if(won){ sfx("fanfare"); addShake(3); celebrateVictory(G.id); }
   else addShake(4.5);
   recordFinishedMatch(won);
@@ -11076,6 +11123,7 @@ window.addEventListener("blur",function(){
 
 /* ---------------- botões e fluxo ---------------- */
 function goHome(){
+  musicaTocar("menu");
   if(!requireAccount()) return;
   refreshAccountUI();
   drawPortrait($("homeAvatar"),HEROES[app.heroIdx],"blue");
