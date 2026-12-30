@@ -409,6 +409,20 @@
   .talent-card .t-name{font-family:"Press Start 2P",monospace;font-size:11px;line-height:1.7;color:var(--gold)}
   .talent-card .t-desc{color:var(--muted);font-size:19px}
   .talent-card .t-key{color:var(--accent);border:1px solid var(--accent);padding:0 10px;font-size:17px}
+  /* placar de estatísticas (beta-0.1.34): segurar TAB no desktop */
+  #statsOverlay{background:rgba(4,6,16,.55);pointer-events:none;z-index:30}
+  #statsOverlay .modal-card{max-width:860px;background:rgba(10,16,34,.97);border-color:#3a5f96;box-shadow:0 0 34px rgba(0,229,255,.25)}
+  .stats-table{width:100%;border-collapse:collapse;font-size:18px;color:var(--ink)}
+  .stats-table th{font-family:"Press Start 2P",monospace;font-size:8px;line-height:1.6;color:#9fc6e8;padding:6px 4px;text-align:right;border-bottom:2px solid #233a63}
+  .stats-table th:first-child{text-align:left}
+  .stats-table td{padding:5px 4px;text-align:right;border-bottom:1px solid rgba(58,95,150,.35);font-variant-numeric:tabular-nums}
+  .stats-table td:first-child{text-align:left;white-space:nowrap}
+  .stats-table tr.team-head td{font-family:"Press Start 2P",monospace;font-size:10px;text-align:left;padding:10px 4px 4px;border-bottom:none}
+  .stats-table tr.blue-head td{color:var(--cyan)} .stats-table tr.red-head td{color:#ff8a80}
+  .stats-table tr.is-player td{background:rgba(255,215,94,.14);color:#fff}
+  .stats-table tr.is-player td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
+  .stats-table .dead{opacity:.55}
+  .stats-table .lvl{color:var(--muted);font-size:15px}
   #deathOverlay{background:rgba(30,2,8,.45);pointer-events:none}
   #deathOverlay .death-box{text-align:center}
   #deathOverlay .d-title{font-family:"Press Start 2P",monospace;color:#ff8a80;font-size:clamp(16px,3.4vw,26px);text-shadow:3px 3px 0 #000}
@@ -1069,6 +1083,14 @@
           </div>
         </div>
       </div>
+      <!-- estatísticas da partida: segurar TAB (desktop) -->
+      <div class="modal" id="statsOverlay" role="dialog" aria-label="Estatísticas da partida">
+        <div class="modal-card">
+          <h3>ESTATÍSTICAS</h3>
+          <p class="sub" id="statsSub"></p>
+          <div id="statsBody"></div>
+        </div>
+      </div>
       <!-- morte -->
       <div class="modal" id="deathOverlay">
         <div class="death-box">
@@ -1166,7 +1188,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.33</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.34</div>
       </div>
     </section>
 
@@ -1211,7 +1233,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.33</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.34</div>
       </div>
     </section>
 
@@ -2499,7 +2521,7 @@ var app = { name:"Campeão", heroIdx:0, heroFilter:"Todos", allies:[], enemies:[
    ============================================================ */
 var SUPABASE_URL = "https://erlhymsxhfmkndstijcq.supabase.co";
 var SUPABASE_ANON_KEY = "sb_publishable_JDFC2fbOQ9RbKWzR04WraA_p5Msaznk";
-var GAME_VERSION = "beta-0.1.33";
+var GAME_VERSION = "beta-0.1.34";
 
 /* ---------- ponteiros do jogo ----------
    Só o ponteiro do Aetherna aparece (CSS acima). Na partida o estado
@@ -4451,6 +4473,9 @@ function makeHero(def, team, x, y, isPlayer){
   u.armor = def.armor||0; u.mr = def.mr||0;
   u.wardCharges = heroHasWard(def) ? 2 : 0; u.wardRecharge = 0;
   u.abilityCd = rand(2.5,5.5);
+  /* estatísticas individuais da partida (placar TAB, beta-0.1.34):
+     todos os heróis/bots contam; cura só quem tem habilidade de cura */
+  u.matchStats = {kills:0,deaths:0,assists:0,damage:0,damageTaken:0,healing:0};
   return u;
 }
 function makeStructure(kind, team, x, y, lane, tier){
@@ -4660,6 +4685,7 @@ function startMatch(){
   buildHud(); showScreen(null); setCanvasCursor("padrao");
   resetMobileInput();
   $("talentModal").classList.remove("on"); $("pauseModal").classList.remove("on"); $("deathOverlay").classList.remove("on");
+  setStatsOverlay(false);
   feed("Sua rota sugerida: <b>Meio</b> — aliados no Topo e no Bot. Vá para onde quiser!");
   feed("Derrube torres e um <b>inibidor</b> para expor o <b>Cristal do Núcleo</b> vermelho.");
   var wardHint = heroHasWard(heroDef)
@@ -4670,7 +4696,7 @@ function startMatch(){
     feed("<b>Analógico</b> esquerdo move · <b>⚔ ATACAR</b> foca o inimigo próximo · arraste <b>Q/W/E/R</b> para mirar.");
     feed("🌫 <b>Névoa de guerra</b>: use <b>arbustos</b> para emboscar — "+wardHint);
   } else {
-    feed("<b>Clique direito</b>: mover/atacar · <b>Q/W/E/R</b>: habilidades · <b>B</b>: recall · <b>Talento</b>: campo à esquerda, teclas <b>1/2</b>");
+    feed("<b>Clique direito</b>: mover/atacar · <b>Q/W/E/R</b>: habilidades · <b>B</b>: recall · <b>TAB</b> (segurar): estatísticas · <b>Talento</b>: campo à esquerda, teclas <b>1/2</b>");
     feed("🌫 <b>Névoa de guerra</b>: use <b>arbustos</b> para emboscar — "+wardHint);
   }
   queueTalent(1);
@@ -5454,6 +5480,11 @@ function damage(src, target, amount, opts){
       applyStun(src,0.5); floater(src.x,src.y-16,"ATORDOADO!","#ffd75e",15);
     }
   }
+  var dmgSource = src && src.owner && src.kind==="summon" ? src.owner : src;
+  if(dmgSource && dmgSource.kind==="hero" && dmgSource.matchStats)
+    dmgSource.matchStats.damage += totalDealt;
+  if(target.kind==="hero" && target.matchStats)
+    target.matchStats.damageTaken += totalDealt;
   if(src && src.kind==="hero"){
     target.damagers[src.id] = G.time;
     if(src.isPlayer) G.stats.damage += totalDealt;
@@ -5519,6 +5550,9 @@ function heal(src,target,amount,silent,countForStats){
   var real = Math.min(amount, target.maxHp-target.hp);
   target.hp += real;
   var healingSource=src && src.owner && src.kind==="summon" ? src.owner : src;
+  if(real>0 && healingSource && healingSource.kind==="hero" && healingSource.matchStats &&
+     (countForStats===true || (countForStats===undefined && !silent)))
+    healingSource.matchStats.healing += real;
   if(real>0 && healingSource && healingSource.isPlayer &&
      (countForStats===true || (countForStats===undefined && !silent)))
     G.stats.healing += real;
@@ -5596,6 +5630,7 @@ function kill(src,target){
     target.respawn = Math.min(40, 5 + target.level*0.95 + Math.max(0,(G.time-360)/60)*1.6);
     if(src && src.kind==="hero" && src.team!==target.team){
       gainXP(src,100);
+      if(src.matchStats) src.matchStats.kills++;
       if(src.isPlayer){ G.stats.kills++; feed("Você derrotou <b>"+target.name+"</b>! +XP"); }
     }
     xpNear(killerTeam,target.x,target.y,40,340,src);
@@ -5610,8 +5645,10 @@ function kill(src,target){
     }
     /* assistências */
     G.heroes.forEach(function(h){
-      if(h!==src && h.team===killerTeam && target.damagers[h.id] && G.time-target.damagers[h.id]<9 && h.isPlayer)
-        G.stats.assists++;
+      if(h!==src && h.team===killerTeam && target.damagers[h.id] && G.time-target.damagers[h.id]<9){
+        if(h.matchStats) h.matchStats.assists++;
+        if(h.isPlayer) G.stats.assists++;
+      }
     });
     target.damagers = {};
     if(target.isPlayer){
@@ -5620,10 +5657,12 @@ function kill(src,target){
         addShield(target,220,4); banner("🔥 RENASCIMENTO!","O Nexus recusou sua queda — desta vez.",3);
         burst(target.x,target.y-14,"#FF8C00",42,170,1,4); sfx("ult"); updateHud(true); return;
       }
+      if(target.matchStats) target.matchStats.deaths++;
       G.stats.deaths++; G.playerStreak=0; voz("eliminado"); G.recalling=0; $("recallBar").classList.remove("on");
       $("deathOverlay").classList.add("on"); sfx("death");
       addShake(4.2); G.flash={color:"#FF4136",until:G.time+0.32};
     } else {
+      if(target.matchStats) target.matchStats.deaths++;
       feed("<b>"+target.name+"</b> caiu"+(src&&src.kind==="hero"?" para <b>"+src.name+"</b>":"")+".");
     }
     if(src && src.isPlayer){
@@ -8523,7 +8562,7 @@ function update(dt){
   if(cursorTick<=0){ cursorTick=0.12; refreshGameCursor(); }
 
   G.hudTimer-=dt;
-  if(G.hudTimer<=0){ G.hudTimer=0.09; updateHud(); drawMinimap(); }
+  if(G.hudTimer<=0){ G.hudTimer=0.09; updateHud(); drawMinimap(); if(statsHeld) renderStats(); }
 }
 
 /* ---------------- renderização pixel art ---------------- */
@@ -12031,6 +12070,36 @@ document.addEventListener("pointerdown",function(e){
 if(coarsePointer) setTouchUI(true);
 updateOrientation();
 
+/* placar TAB (beta-0.1.34): segurar mostra, soltar fecha (desktop) */
+var HEALER_IDS = {kaelen:1, lyra:1, seraphina:1, elowen:1};
+var statsHeld = false;
+function fmtStat(v){ return Math.round(v).toLocaleString("pt-BR"); }
+function renderStats(){
+  if(!G) return;
+  var mm=Math.floor(G.time/60), ss=Math.floor(G.time%60);
+  $("statsSub").textContent = "Azul "+G.kills.blue+" × "+G.kills.red+" Vermelho · "+
+    mm+":"+(ss<10?"0":"")+ss+" · solte TAB para fechar";
+  var html='<table class="stats-table"><thead><tr><th>Herói</th><th>Abates</th><th>Mortes</th>'+
+    '<th>Assist.</th><th>Dano causado</th><th>Dano recebido</th><th>Cura dada</th></tr></thead><tbody>';
+  ["blue","red"].forEach(function(team){
+    html+='<tr class="team-head '+(team==="blue"?"blue-head":"red-head")+'"><td colspan="7">'+
+      (team==="blue"?"🔵 TIME AZUL":"🔴 TIME VERMELHO")+'</td></tr>';
+    G.heroes.filter(function(h){return h.team===team;}).forEach(function(h){
+      var st=h.matchStats||{kills:0,deaths:0,assists:0,damage:0,damageTaken:0,healing:0};
+      var cura = (HEALER_IDS[h.def.id] || st.healing>0) ? fmtStat(st.healing) : "—";
+      html+='<tr class="'+(h.isPlayer?"is-player":"")+(h.alive?"":" dead")+'">'+
+        '<td>'+(h.isPlayer?"⭐ ":"")+h.name+' <span class="lvl">nv.'+h.level+(h.alive?"":" · morto")+'</span></td>'+
+        '<td>'+st.kills+'</td><td>'+st.deaths+'</td><td>'+st.assists+'</td>'+
+        '<td>'+fmtStat(st.damage)+'</td><td>'+fmtStat(st.damageTaken)+'</td><td>'+cura+'</td></tr>';
+    });
+  });
+  $("statsBody").innerHTML = html+'</tbody></table>';
+}
+function setStatsOverlay(on){
+  statsHeld = !!on;
+  if(on) renderStats();
+  $("statsOverlay").classList.toggle("on", !!on);
+}
 function togglePause(force){
   if(!G || G.over || G.talentOpen) return;
   G.paused = typeof force==="boolean" ? force : !G.paused;
@@ -12044,6 +12113,11 @@ document.addEventListener("keydown",function(e){
   if(tag==="INPUT"||tag==="TEXTAREA") return;
   var key=e.key.toLowerCase();
   if(["arrowup","arrowdown","arrowleft","arrowright"," "].indexOf(key)>=0) e.preventDefault();
+  if(e.key==="Tab"){
+    e.preventDefault();
+    if(G && !touchUI && !e.repeat) setStatsOverlay(true);
+    return;
+  }
   if(!G) return;
   if(G.talentOpen){
     if(key==="1") chooseTalent(0);
@@ -12065,7 +12139,11 @@ document.addEventListener("keydown",function(e){
     playerPlaceWard(aim.x,aim.y);
   }
 });
+document.addEventListener("keyup",function(e){
+  if(e.key==="Tab"){ e.preventDefault(); setStatsOverlay(false); }
+});
 window.addEventListener("blur",function(){
+  setStatsOverlay(false);
   if(G) G.mouse.rightDown=false;
   resetMobileInput();
 });
