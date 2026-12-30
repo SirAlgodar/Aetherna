@@ -33,6 +33,7 @@ MOBA pixel art 16/32-bit jogável no navegador, atualmente em **beta fechado**.
 - `index.html` — jogo completo (HTML/CSS/JS)
 - `assets/` — sprites dos heróis, atlas do mapa e ponteiros do mouse
 - `docs/supabase_schema.sql` — schema do banco (perfis e partidas, com RLS)
+- `CLAUDE.md` e `.claude/skills/` — instruções e skills para agentes de código (`AGENTS.md` e `.agents/skills` são symlinks)
 
 ## Rodar localmente
 
@@ -46,6 +47,14 @@ python3 -m http.server 8000
 > Contas/histórico dependem do projeto Supabase configurado no cliente
 > (chave publishable, segura com RLS). Sem acesso ao servidor do beta,
 > a entrada exige conexão — não há modo sem conta.
+
+## Publicar no itch.io
+
+```bash
+sh .claude/skills/empacotar-itch/scripts/empacotar.sh
+```
+
+O comando gera em `dist/` um zip só com o que o jogo carrega. Envie esse arquivo na página de edição do jogo no itch.io.
 
 ## Histórico de versões do beta
 
