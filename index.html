@@ -858,6 +858,89 @@
     .hero-card.sel.bounce,.ability.ready .a-icon,.ability.just-ready,
     #banner.on,.feed-item,.player-panel.hud-pulse,.result-title.win{animation:none}
   }
+
+  /* ===== seleção de herói (beta-0.1.14): lista | arte grande | painéis,
+     conforme o print do Gabriel; arte central é a mesma do site oficial
+     (assets/herois/{id}.webp, PNGs transparentes convertidos) ===== */
+  #screenSelect{padding:14px 18px}
+  #screenSelect .screen-inner{max-width:1260px;height:100%;gap:9px}
+  .select-layout{display:grid;grid-template-columns:252px minmax(260px,1fr) 344px;
+    gap:14px;align-items:stretch;flex:1;min-height:0}
+  .select-left{display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0}
+  #screenSelect .hero-filters{justify-content:flex-start;gap:5px}
+  #screenSelect .hero-filter{font-size:16px;padding:2px 9px;min-height:32px}
+  #screenSelect .hero-grid{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;
+    max-height:none;overflow-y:auto;overscroll-behavior:contain;padding:2px 4px 4px 2px;
+    scrollbar-color:#c9a44e #0a1428}
+  #screenSelect .hero-card{flex-direction:row;text-align:left;align-items:center;
+    gap:10px;padding:7px 9px;flex:0 0 auto}
+  #screenSelect .hero-card canvas{width:54px;height:54px;flex:0 0 auto}
+  #screenSelect .hero-card .h-texts{display:flex;flex-direction:column;gap:1px;min-width:0}
+  #screenSelect .hero-card .h-title{font-size:17px;color:var(--gold);line-height:1.05}
+  #screenSelect .hero-card .h-class{font-size:15px;line-height:1.1}
+  #screenSelect .hero-card .h-name{font-size:11px;margin-top:2px}
+  #screenSelect .hero-card.sel{border-color:var(--cyan);
+    box-shadow:0 0 18px rgba(0,229,255,.45),inset 0 0 0 2px rgba(0,0,0,.35);
+    background:linear-gradient(180deg,rgba(16,70,96,.9),rgba(8,28,54,.95))}
+  .select-center{position:relative;display:flex;align-items:flex-end;justify-content:center;
+    min-height:0;min-width:0;overflow:hidden;
+    background:
+      radial-gradient(420px 300px at 50% 78%,rgba(0,229,255,.20),transparent 65%),
+      radial-gradient(300px 220px at 50% 18%,rgba(255,215,94,.10),transparent 65%)}
+  .select-center::after{content:"";position:absolute;left:50%;bottom:18px;width:72%;height:44px;
+    transform:translateX(-50%);border-radius:50%;pointer-events:none;
+    background:radial-gradient(ellipse at center,rgba(0,229,255,.35),rgba(0,229,255,0) 70%)}
+  .hero-art{position:relative;z-index:1;max-width:100%;max-height:100%;object-fit:contain;
+    filter:drop-shadow(0 14px 22px rgba(0,0,0,.65)) drop-shadow(0 0 26px rgba(0,229,255,.22));
+    animation:heroArtIn .35s cubic-bezier(.34,1.4,.64,1)}
+  @keyframes heroArtIn{0%{opacity:0;transform:translateY(16px) scale(.97)}
+    100%{opacity:1;transform:none}}
+  .select-preview{position:absolute;z-index:2;left:8px;bottom:8px;width:78px;
+    background:rgba(8,18,36,.72);border:1px solid #6b5836;padding:4px}
+  .select-preview .hero-preview{width:68px;height:80px;margin:0 auto}
+  .select-preview .preview-controls{gap:3px;margin-top:3px}
+  .select-preview .preview-controls button{font-size:11px;min-height:24px;padding:1px}
+  .select-right{display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0;
+    overflow-y:auto;overscroll-behavior:contain;padding-right:2px;
+    scrollbar-color:#c9a44e #0a1428}
+  .hero-panel{padding:12px 14px;flex:0 0 auto}
+  .hero-panel .hero-name{font-size:26px;color:#fff;line-height:1.1}
+  .hero-panel .stat-row{grid-template-columns:96px 1fr;font-size:17px}
+  .hero-panel .ability-list{font-size:17px}
+  .hero-talents{color:var(--muted);margin-top:8px;font-size:17px;line-height:1.2}
+  @media (max-width:1020px){
+    .select-layout{grid-template-columns:212px minmax(200px,1fr) 300px;gap:10px}
+    #screenSelect .hero-card canvas{width:44px;height:44px}
+    .hero-panel .hero-name{font-size:22px}
+  }
+  @media (max-width:760px){
+    #screenSelect .screen-inner{height:auto}
+    .select-layout{display:flex;flex-direction:column;gap:10px}
+    #screenSelect .hero-filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+    #screenSelect .hero-filter{flex:0 0 auto}
+    #screenSelect .hero-grid{flex-direction:row;overflow-x:auto;overflow-y:hidden;
+      flex:none;padding:2px 2px 6px}
+    #screenSelect .hero-card{min-width:196px}
+    .select-center{min-height:320px}
+    .hero-art{max-height:380px}
+    .select-right{overflow:visible}
+  }
+  body.touch-ui #screenSelect .hero-grid{max-height:none;min-height:0}
+  @media (orientation:landscape) and (max-height:520px){
+    .select-layout{grid-template-columns:206px minmax(180px,1fr) 302px;gap:10px}
+    #screenSelect .hero-card{padding:5px 7px;gap:8px}
+    #screenSelect .hero-card canvas{width:40px;height:40px}
+    #screenSelect .hero-card .h-title{font-size:15px}
+    #screenSelect .hero-card .h-class{font-size:13px}
+    #screenSelect .hero-card .h-name{font-size:9px}
+    #screenSelect .hero-filter{font-size:14px;min-height:28px;padding:1px 7px}
+    .hero-panel{padding:9px 11px}
+    .hero-panel .hero-name{font-size:21px}
+    .hero-quote{font-size:16px}.hero-lore{font-size:15px}.hero-meta{font-size:15px}
+    .hero-panel .ability-list{font-size:15px}
+    .select-preview{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){ .hero-art{animation:none} }
 </style>
 </head>
 <body>
@@ -1026,7 +1109,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.13</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.14</div>
       </div>
     </section>
 
@@ -1071,7 +1154,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.13</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.14</div>
       </div>
     </section>
 
@@ -1105,9 +1188,14 @@
     <section class="screen" id="screenSelect">
       <div class="screen-inner" style="justify-content:flex-start">
         <h2 class="screen-title">ESCOLHA SEU CAMPEÃO</h2>
-        <div class="hero-filters" id="heroFilters" role="group" aria-label="Filtrar campeões por classe"></div>
-        <div class="hero-grid" id="heroGrid"></div>
-        <div class="panel hero-detail" id="heroDetail"></div>
+        <div class="select-layout">
+          <div class="select-left">
+            <div class="hero-filters" id="heroFilters" role="group" aria-label="Filtrar campeões por classe"></div>
+            <div class="hero-grid" id="heroGrid"></div>
+          </div>
+          <div class="select-center" id="heroArt"></div>
+          <div class="select-right" id="heroDetail"></div>
+        </div>
         <p class="roster">8 campeões jogáveis — bots sorteados entre os demais campeões do Santuário.</p>
         <div class="row-btns">
           <button type="button" class="btn ghost" id="btnSelectBack">← Voltar</button>
@@ -2326,7 +2414,7 @@ var app = { name:"Campeão", heroIdx:0, heroFilter:"Todos", allies:[], enemies:[
    ============================================================ */
 var SUPABASE_URL = "https://erlhymsxhfmkndstijcq.supabase.co";
 var SUPABASE_ANON_KEY = "sb_publishable_JDFC2fbOQ9RbKWzR04WraA_p5Msaznk";
-var GAME_VERSION = "beta-0.1.13";
+var GAME_VERSION = "beta-0.1.14";
 
 /* ---------- ponteiros do jogo ----------
    Só o ponteiro do Aetherna aparece (CSS acima). Na partida o estado
@@ -3460,9 +3548,10 @@ function renderHeroGrid(justPicked){
     var b = document.createElement("button");
     b.type = "button"; b.className = "hero-card" + (i===app.heroIdx ? " sel" : "") + (i===justPicked ? " bounce" : "");
     b.setAttribute("aria-label", h.name+", "+h.role);
-    b.innerHTML = '<canvas width="96" height="96"></canvas><span class="h-name">'+h.name.toUpperCase()+'</span>'+
+    b.innerHTML = '<canvas width="96" height="96"></canvas><span class="h-texts">'+
       '<span class="h-title">'+h.title+'</span><span class="h-class">'+h.role+'<br>'+h.difficulty+' · '+h.resource+
-      (h.ward?'<br><span style="color:var(--gold)">👁 Sentinela</span>':'')+'</span>';
+      (h.ward?'<br><span style="color:var(--gold)">👁 Sentinela</span>':'')+'</span>'+
+      '<span class="h-name">'+h.name.toUpperCase()+'</span></span>';
     drawPortrait(b.querySelector("canvas"), h, "blue");
     b.addEventListener("click", function(){ app.heroIdx = i; app.teamsFor=null; sfx("click"); renderHeroGrid(i); });
     grid.appendChild(b);
@@ -3475,7 +3564,7 @@ function renderHeroGrid(justPicked){
   }).join("");
   var wardHtml = h.ward
     ? '<li><b class="key">👁</b><b>Sentinela</b> — traço de suporte: coloca sentinelas que revelam arbustos e o rio (tecla <b>4</b>, 2 cargas).</li>'
-    : '<li><b class="key">👁</b>Sem sentinela — só as suportes <b>Lyra</b> e <b>Seraphina</b> vigiam o mapa.</li>';
+    : '';
   var abHtml = ["Q","W","E"].map(function(k,idx){
     var a=h.abilities[idx];
     return '<li><b class="key">'+k+'</b><b>'+a[1]+'</b> — '+a[2]+'</li>';
@@ -3486,20 +3575,25 @@ function renderHeroGrid(justPicked){
     .map(function(m){return '<button type="button" data-preview-mode="'+m[0]+'" aria-label="'+
       (m[0]==="cast"?"Habilidade":m[1])+'" class="'+
       (app.previewMode===m[0]?"on":"")+'">'+m[1]+'</button>';}).join("");
+  /* centro: arte grande oficial (mesma do site); prévia animada vira
+     um selo pequeno no canto, sem roubar a cena da arte */
+  $("heroArt").innerHTML =
+    '<img class="hero-art" src="assets/herois/'+h.id+'.webp" alt="'+h.name+', '+h.title+'">'+
+    '<div class="select-preview"><canvas class="hero-preview" width="236" height="276" data-hero-preview="'+h.id+'" data-preview-kind="detail" aria-label="Prévia animada de '+h.name+'"></canvas>'+
+    '<div class="preview-controls" aria-label="Animação da prévia">'+previewBtns+'</div></div>';
+  /* direita: painel superior (identidade + barras) e inferior (kit) */
   $("heroDetail").innerHTML =
-    '<div class="hero-detail-main"><div class="hero-preview-wrap"><canvas class="hero-preview" width="236" height="276" data-hero-preview="'+h.id+'" data-preview-kind="detail" aria-label="Prévia animada de '+h.name+'"></canvas>'+
-    '<div class="preview-controls" aria-label="Animação da prévia">'+previewBtns+'</div></div>'+
-    '<div><div style="font-size:24px;color:#fff;line-height:1.1">'+h.name+', '+h.title+'</div>'+
-    '<div class="hero-meta">'+h.role+' · '+h.difficulty+' · '+h.resource+' · '+h.faction+'</div>'+
+    '<div class="panel hero-panel"><div class="hero-name">'+h.name+', '+h.title+'</div>'+
+    '<div class="hero-meta">'+h.role+' · '+h.difficulty+' · '+h.resource+'<br>'+h.faction+'</div>'+
     '<div class="hero-quote">'+h.quote+'</div>'+
-    '<p class="hero-lore">'+h.lore+'</p>'+statsHtml+'</div></div>'+
-    '<div><ul class="ability-list"><li>'+h.passive+'</li>'+wardHtml+abHtml+'</ul>'+
-    '<div style="color:var(--muted);margin-top:8px">Talentos nos níveis 1 · 4 · 7 · <span style="color:var(--gold)">10 (escolha a Ultimate)</span> · 13 · 16 · 20. Sem loja de itens.</div></div>';
-  document.querySelectorAll("#heroDetail [data-preview-mode]").forEach(function(b){
+    '<p class="hero-lore">'+h.lore+'</p>'+statsHtml+'</div>'+
+    '<div class="panel hero-panel"><ul class="ability-list"><li>'+h.passive+'</li>'+wardHtml+abHtml+'</ul>'+
+    '<div class="hero-talents">Talentos nos níveis 1 · 4 · 7 · <span style="color:var(--gold)">10 (escolha a Ultimate)</span> · 13 · 16 · 20. Sem loja de itens.</div></div>';
+  document.querySelectorAll("#screenSelect [data-preview-mode]").forEach(function(b){
     b.addEventListener("click",function(){
       app.previewMode=b.getAttribute("data-preview-mode");
       app.previewStarted=performance.now()/1000;
-      document.querySelectorAll("#heroDetail [data-preview-mode]").forEach(function(x){
+      document.querySelectorAll("#screenSelect [data-preview-mode]").forEach(function(x){
         x.classList.toggle("on",x===b);
       });
       sfx("click");
