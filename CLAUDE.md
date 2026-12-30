@@ -5,7 +5,7 @@ MOBA pixel art para navegador, em beta fechado no itch.io. Este arquivo orienta 
 ## Estrutura
 
 - `index.html`: o jogo inteiro (HTML, CSS e JS), sem build e sem dependências.
-- `assets/sprites`, `assets/cursores`: imagens carregadas em tempo de execução.
+- `assets/sprites`, `assets/cursores`, `assets/voz`: imagens e locução carregadas em tempo de execução.
 - `assets/polish`: originais dos atlas, que já estão embutidos no `index.html` como data URI. O jogo não lê esta pasta.
 - `docs/*.sql`: schemas do Supabase (contas, partidas e relatos de bug).
 - `.claude/skills`: skills do projeto.
@@ -36,7 +36,7 @@ Abra `http://localhost:8000`. Entrar em uma partida exige conta e conexão com o
 
 - O jogo vai para o itch.io como um zip enviado à mão. Gere-o com a skill `empacotar-itch`.
 - `.gitattributes` define o que entra no pacote. Tudo na raiz fica fora por padrão, então arquivos de desenvolvimento novos não exigem ajuste. Se o jogo passar a carregar algo fora de `index.html` e `assets/`, libere ali.
-- `GAME_VERSION`, no `index.html`, identifica a versão publicada e deve mudar a cada publicação.
+- `GAME_VERSION`, no `index.html`, identifica a versão publicada e deve mudar a cada publicação. O mesmo texto aparece nos dois elementos `.auth-version`; atualize os três juntos.
 
 ## Harness de agentes
 
