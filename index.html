@@ -957,8 +957,9 @@
     heroIdleRiona 3.3s ease-in-out .35s infinite alternate}
   .hero-art[data-hero="seraphina"]{animation:heroArtIn .35s cubic-bezier(.34,1.4,.64,1),
     heroIdleSeraphina 4.4s ease-in-out .35s infinite alternate}
-  .hero-art[data-hero="sylas"]{animation:heroArtIn .35s cubic-bezier(.34,1.4,.64,1),
-    heroIdleSylas 2.9s ease-in-out .35s infinite alternate}
+  /* Sylas (beta-0.1.24): idle real em frames (assets/herois-idle/sylas),
+     sem idle CSS por cima — base fixa, movimento vem dos frames. */
+  .hero-art[data-hero="sylas"]{animation:heroArtIn .35s cubic-bezier(.34,1.4,.64,1)}
   .hero-art[data-hero="thrund"]{animation:heroArtIn .35s cubic-bezier(.34,1.4,.64,1),
     heroBreathHeavy 5.2s ease-in-out .35s infinite alternate}
   .hero-art[data-hero="vex"]{animation:heroArtIn .35s cubic-bezier(.34,1.4,.64,1),
@@ -1172,7 +1173,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.23</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.24</div>
       </div>
     </section>
 
@@ -1217,7 +1218,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.23</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.24</div>
       </div>
     </section>
 
@@ -2477,7 +2478,7 @@ var app = { name:"Campeão", heroIdx:0, heroFilter:"Todos", allies:[], enemies:[
    ============================================================ */
 var SUPABASE_URL = "https://erlhymsxhfmkndstijcq.supabase.co";
 var SUPABASE_ANON_KEY = "sb_publishable_JDFC2fbOQ9RbKWzR04WraA_p5Msaznk";
-var GAME_VERSION = "beta-0.1.23";
+var GAME_VERSION = "beta-0.1.24";
 
 /* ---------- ponteiros do jogo ----------
    Só o ponteiro do Aetherna aparece (CSS acima). Na partida o estado
@@ -3609,6 +3610,41 @@ function preloadHeroArt(){
   });
 }
 
+/* Idle real em frames na seleção (beta-0.1.24): Sylas usa os 8 frames
+   montados do pacote em camadas (respiração + correntes + tecido),
+   140ms/frame em loop, base alinhada y=590 e escala 1.02 como os
+   demais. Demais heróis mantêm arte estática + idle CSS por enquanto;
+   quando ganharem pacote próprio, entram em HERO_IDLE_FRAMES. */
+var HERO_IDLE_FRAMES = { sylas:{ dir:"assets/herois-idle/sylas/", count:8, ms:140 } };
+var heroIdleCache = {}, heroIdleTimer = 0;
+function preloadHeroIdle(){
+  Object.keys(HERO_IDLE_FRAMES).forEach(function(id){
+    if(heroIdleCache[id]) return;
+    var cfg = HERO_IDLE_FRAMES[id], frames = [];
+    for(var i=0;i<cfg.count;i++){
+      var img = new Image(); img.decoding = "async";
+      img.src = cfg.dir + "frame_0" + i + ".webp";
+      if(img.decode) img.decode().catch(function(){});
+      frames.push(img);
+    }
+    heroIdleCache[id] = frames;
+  });
+}
+function stopHeroIdle(){ if(heroIdleTimer){ clearInterval(heroIdleTimer); heroIdleTimer = 0; } }
+function startHeroIdle(img, id){
+  stopHeroIdle();
+  var cfg = HERO_IDLE_FRAMES[id]; if(!cfg) return;
+  preloadHeroIdle();
+  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var frames = heroIdleCache[id], idx = 0;
+  heroIdleTimer = setInterval(function(){
+    if(document.hidden || !$("screenSelect").classList.contains("on")) return;
+    if(!img.isConnected){ stopHeroIdle(); return; }
+    idx = (idx + 1) % cfg.count;
+    if(frames[idx].complete) img.src = frames[idx].src;
+  }, cfg.ms);
+}
+
 /* ===== partículas da seleção (beta-0.1.22): brasas/faíscas subindo
    atrás/ao redor da arte central, na cor do herói. Leve: rAF só com a
    tela de seleção visível, pausa fora dela/aba oculta, respeita
@@ -3971,12 +4007,17 @@ function renderHeroGrid(justPicked){
   var oldArt = $("heroArt").querySelector(".hero-art");
   if(oldArt) oldArt.remove();
   selectParticlesSetHero(h, !!justPicked);
-  var artImg = heroArtCache[h.id] ? heroArtCache[h.id].cloneNode() : new Image();
-  if(!artImg.src) artImg.src = "assets/herois/"+h.id+".webp";
+  preloadHeroIdle();
+  var artImg = HERO_IDLE_FRAMES[h.id] ? new Image()
+    : (heroArtCache[h.id] ? heroArtCache[h.id].cloneNode() : new Image());
+  if(!artImg.src) artImg.src = HERO_IDLE_FRAMES[h.id]
+    ? HERO_IDLE_FRAMES[h.id].dir + "frame_00.webp"
+    : "assets/herois/"+h.id+".webp";
   artImg.className = "hero-art"; artImg.setAttribute("data-hero",h.id);
   artImg.style.setProperty("--hero-scale", HERO_HEIGHT_SCALE[h.id] || 1);
   artImg.alt = h.name+", "+h.title;
   $("heroArt").appendChild(artImg);
+  startHeroIdle(artImg, h.id); /* Sylas: loop dos frames; demais: no-op */
   /* direita: painel superior (identidade + barras) e inferior (kit) */
   $("heroDetail").innerHTML =
     '<div class="panel hero-panel"><div class="hero-name">'+h.name+', '+h.title+'</div>'+
