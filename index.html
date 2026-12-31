@@ -174,7 +174,7 @@
     background:rgba(10,20,40,.72);border:1px solid #2b4d86;padding:8px 10px;font-size:19px}
   .history-row .h-date{color:var(--muted)}
   .history-row .h-hero{color:#fff}
-  .history-row .win{color:var(--accent)} .history-row .lose{color:#ff8a80}
+  .history-row .win{color:var(--accent)} .history-row .lose{color:#ff8a80} .history-row .abandoned{color:var(--muted)}
   .history-empty{text-align:center;color:var(--muted);padding:18px 10px;font-size:21px}
   .profile-note{color:var(--muted);font-size:17px;text-align:center;margin:0}
   .result-save{text-align:center;color:var(--gold);font-size:19px;margin:-4px 0 0;min-height:23px}
@@ -1216,7 +1216,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.36</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.37</div>
       </div>
     </section>
 
@@ -1261,7 +1261,7 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597844565308" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Aetherna Nexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.youtube.com/@aethernanexus" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Aetherna Nexus, @aethernanexus (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>YouTube</a>
         </nav>
-        <div class="auth-version">Aetherna Nexus · beta-0.1.36</div>
+        <div class="auth-version">Aetherna Nexus · beta-0.1.37</div>
       </div>
     </section>
 
@@ -2549,7 +2549,7 @@ var app = { name:"Campeão", heroIdx:0, heroFilter:"Todos", allies:[], enemies:[
    ============================================================ */
 var SUPABASE_URL = "https://erlhymsxhfmkndstijcq.supabase.co";
 var SUPABASE_ANON_KEY = "sb_publishable_JDFC2fbOQ9RbKWzR04WraA_p5Msaznk";
-var GAME_VERSION = "beta-0.1.36";
+var GAME_VERSION = "beta-0.1.37";
 
 /* ---------- ponteiros do jogo ----------
    Só o ponteiro do Aetherna aparece (CSS acima). Na partida o estado
@@ -3377,7 +3377,7 @@ function buildMatchRecord(won,game){
   };
   return {
     hero:(player.def && player.def.id) || player.name || "desconhecido",
-    result:won ? "victory" : "defeat",
+    result:typeof won==="string" ? won : (won ? "victory" : "defeat"),
     duration_sec:intAtLeast(game && game.time,0),
     kills:intAtLeast(stats.kills,0),
     deaths:intAtLeast(stats.deaths,0),
@@ -3425,6 +3425,23 @@ function recordFinishedMatch(won){
   });
 }
 
+/* Partida abandonada (sair, reiniciar ou fechar a aba) tambem conta
+   para o relatorio de testadores: sem isto, quem joga e sai antes do
+   Nucleo cair some das estatisticas (0 partidas / 0 tempo). Vai para a
+   fila local primeiro, entao fechar a aba nao perde o registro: ele
+   sincroniza no proximo login. Exige result 'abandoned' no Supabase
+   (docs/supabase_migration_abandoned.sql). */
+function recordAbandonedMatch(){
+  if(!G || G.over || G.recordSaved) return null;
+  G.recordSaved=true;
+  var record=buildMatchRecord("abandoned",G);
+  var userId=auth.user ? auth.user.id : null;
+  if(!userId) return record;
+  queueMatch(userId,record);
+  flushMatchQueue();
+  return record;
+}
+
 /* ---------- reportar bug ---------- */
 function openBugReport(){ $("bugMsg").textContent=""; $("bugModal").classList.add("on"); }
 function closeBugReport(){ $("bugModal").classList.remove("on"); }
@@ -3460,7 +3477,9 @@ function flushBugQueue(){
 }
 function aggregateMatches(matches){
   var wins=0,kills=0,deaths=0,assists=0,heroes={};
-  (matches||[]).forEach(function(m){
+  var abandoned=(matches||[]).filter(function(m){ return m.result==="abandoned"; }).length;
+  matches=(matches||[]).filter(function(m){ return m.result!=="abandoned"; });
+  matches.forEach(function(m){
     if(m.result==="victory") wins++;
     kills+=Number(m.kills)||0;
     deaths+=Number(m.deaths)||0;
@@ -3481,7 +3500,8 @@ function aggregateMatches(matches){
     avgAssists:count ? assists/count : 0,
     kda:count ? (kills+assists)/Math.max(1,deaths) : 0,
     favoriteHero:favorite,
-    favoriteHeroMatches:favoriteCount
+    favoriteHeroMatches:favoriteCount,
+    abandoned:abandoned
   };
 }
 function heroDisplayName(id){
@@ -3514,12 +3534,13 @@ function renderProfile(matches,note){
   } else {
     list.innerHTML=matches.slice(0,30).map(function(m){
       var won=m.result==="victory";
+      var abandoned=m.result==="abandoned";
       var laneLabel=m.lane==="jungle" ? "Selva" : (LANE_LABEL[m.lane]||m.lane||"");
       return '<div class="history-row">'+
         '<span class="h-date">'+escapeHtml(formatMatchDate(m.created_at))+'</span>'+
         '<span class="h-hero">'+escapeHtml(heroDisplayName(m.hero))+
           (laneLabel?' <small style="color:var(--muted)">· '+escapeHtml(laneLabel)+'</small>':'')+'</span>'+
-        '<span class="'+(won?"win":"lose")+'">'+(won?"Vitória":"Derrota")+
+        '<span class="'+(abandoned?"abandoned":won?"win":"lose")+'">'+(abandoned?"Abandonada":won?"Vitória":"Derrota")+
           (m.pending?' <small>(pendente)</small>':'')+'</span>'+
         '<span>'+fmtTime(Number(m.duration_sec)||0)+'</span>'+
         '<span>'+(Number(m.kills)||0)+"/"+(Number(m.deaths)||0)+"/"+(Number(m.assists)||0)+'</span>'+
@@ -12305,15 +12326,17 @@ $("btnResultHero").addEventListener("click",function(){
 $("btnResultHome").addEventListener("click",function(){ sfx("click"); goHome(); });
 $("btnPause").addEventListener("click",function(){ togglePause(); });
 $("btnResume").addEventListener("click",function(){ togglePause(false); });
+window.addEventListener("pagehide",function(){ recordAbandonedMatch(); });
 $("btnQuitMatch").addEventListener("click",function(){
+  recordAbandonedMatch();
   if(G){ G.paused=true; G.running=false; }
   $("pauseModal").classList.remove("on"); $("talentModal").classList.remove("on");
   $("deathOverlay").classList.remove("on");
   goHome();
 });
-$("btnRestart").addEventListener("click",function(){ sfx("click"); startMatch(); });
+$("btnRestart").addEventListener("click",function(){ sfx("click"); recordAbandonedMatch(); startMatch(); });
 $("btnPauseRestart").addEventListener("click",function(){
-  sfx("click"); $("pauseModal").classList.remove("on"); startMatch();
+  sfx("click"); recordAbandonedMatch(); $("pauseModal").classList.remove("on"); startMatch();
 });
 $("btnWave").addEventListener("click",function(){
   if(!G||G.over||G.paused||G.callWaveCd>0) return;
