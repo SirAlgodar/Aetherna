@@ -5,7 +5,7 @@ MOBA pixel art para navegador, em beta fechado no itch.io. Este arquivo orienta 
 ## Estrutura
 
 - `index.html`: o jogo inteiro (HTML, CSS e JS), sem build e sem dependências.
-- `assets/sprites`, `assets/cursores`, `assets/voz`, `assets/musica`, `assets/herois`: imagens e locução carregadas em tempo de execução.
+- `assets/sprites`, `assets/cursores`, `assets/voz`, `assets/musica`, `assets/herois`, `assets/herois-idle`: imagens e locução carregadas em tempo de execução.
 - `assets/polish`: originais dos atlas, que já estão embutidos no `index.html` como data URI. O jogo não lê esta pasta.
 - `docs/*.sql`: schemas do Supabase (contas, partidas e relatos de bug).
 - `.claude/skills`: skills do projeto.
@@ -26,6 +26,13 @@ Abra `http://localhost:8000`. Entrar em uma partida exige conta e conexão com o
 - `window.__aeterna` expõe funções do jogo para depuração e testes.
 - Não há testes automatizados. Confira as mudanças no navegador, inclusive no Safari e no celular quando mexer em áudio, toque ou desenho.
 - Mudança visual não deve alterar dano, tempo de jogo nem hitbox.
+
+## Regras do jogo
+
+- Não há loja de itens. O herói cresce só por talentos: 2 opções em cada um dos níveis 1, 4, 7, 10, 13, 16 e 20. A Ultimate destrava no 10.
+- O código é a fonte de verdade. Existem documentos de design fora do repositório que descrevem outro estado do jogo (5v5, mais eventos, outros números). Onde divergirem, vale o código, e mudar uma regra exige pedido explícito.
+- Esses documentos citam Godot, Phaser e Colyseus. Não migre a stack nem adicione dependências por causa deles.
+- Para liberar um herói, use a skill `liberar-heroi`. Para mudança visual, a `identidade-visual`.
 
 ## Segurança
 
